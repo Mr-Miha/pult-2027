@@ -1,0 +1,4014 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#04101f">
+  <meta name="description" content="Шуточный новогодний пульт управления 2027 годом — специальная версия для самой лучшей мамы.">
+  <title>Пульт управления 2027 годом 🎄</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <style>
+    /* ============ 1. БАЗА И ФОН ============ */
+    :root {
+      --bg-deep: #030c17;
+      --teal: #2de2c4;
+      --mint: #7bf5d8;
+      --mint-soft: #b9f7e7;
+      --gold: #ffd36e;
+      --gold-deep: #f1ae45;
+      --pink: #ff8fab;
+      --pink-soft: #ffb3c9;
+      --text: #f1fffb;
+      --muted: #9bbcc0;
+      --ease-out: cubic-bezier(.22, 1, .36, 1);
+      --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+      --font-display: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+      --font-body: 'Rubik', 'Segoe UI', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      min-height: 100%;
+      background: var(--bg-deep);
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow-x: hidden;
+      position: relative;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.45;
+      background:
+        radial-gradient(120% 65% at 50% -8%, rgba(26, 93, 112, .55) 0%, transparent 58%),
+        radial-gradient(80% 48% at 102% 30%, rgba(16, 185, 129, .17) 0%, transparent 64%),
+        radial-gradient(90% 52% at -8% 82%, rgba(13, 148, 136, .24) 0%, transparent 65%),
+        linear-gradient(180deg, #04101f 0%, #041624 42%, #03201f 100%);
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.is-launching { overflow: hidden; }
+
+    ::selection { background: rgba(45, 226, 196, .35); color: #fff; }
+
+    button, input { font: inherit; }
+    button { color: inherit; }
+    button, a, input[type="range"] { -webkit-tap-highlight-color: transparent; }
+    button { touch-action: manipulation; }
+
+    .svg-sprite {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .svg-icon {
+      display: block;
+      flex: none;
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Мягкие световые пятна на фоне (без тяжёлых фильтров) */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .aurora::before,
+    .aurora::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform, opacity;
+    }
+    .aurora::before {
+      width: 70vmax;
+      height: 70vmax;
+      top: -34vmax;
+      right: -36vmax;
+      background: radial-gradient(circle, rgba(45, 226, 196, .17) 0%, rgba(45, 226, 196, .05) 38%, transparent 68%);
+      animation: orbFloatA 16s ease-in-out infinite alternate;
+    }
+    .aurora::after {
+      width: 78vmax;
+      height: 78vmax;
+      bottom: -44vmax;
+      left: -40vmax;
+      background: radial-gradient(circle, rgba(255, 200, 100, .11) 0%, rgba(20, 160, 140, .09) 42%, transparent 70%);
+      animation: orbFloatB 20s ease-in-out infinite alternate;
+    }
+    @keyframes orbFloatA {
+      from { transform: translate3d(0, 0, 0) scale(1); opacity: .85; }
+      to   { transform: translate3d(-6vmax, 5vmax, 0) scale(1.08); opacity: 1; }
+    }
+    @keyframes orbFloatB {
+      from { transform: translate3d(0, 0, 0) scale(1); opacity: .8; }
+      to   { transform: translate3d(5vmax, -4vmax, 0) scale(1.1); opacity: 1; }
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* ============ 2. ШАПКА ============ */
+    .app {
+      position: relative;
+      z-index: 2;
+      width: min(100% - 24px, 500px);
+      margin: 0 auto;
+      padding: calc(22px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom));
+      transition: opacity .5s ease, transform .6s var(--ease-out), filter .5s ease;
+    }
+    body.is-launching .app {
+      opacity: 0;
+      transform: translateY(-18px) scale(.97);
+      filter: blur(6px);
+      pointer-events: none;
+    }
+
+    .hero {
+      position: relative;
+      padding: 4px 2px 22px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px 7px 11px;
+      border-radius: 999px;
+      background: rgba(7, 34, 44, .62);
+      border: 1px solid rgba(123, 245, 216, .22);
+      box-shadow: 0 0 26px rgba(45, 226, 196, .08), inset 0 1px 0 rgba(255, 255, 255, .08);
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #b9f7e7;
+      white-space: nowrap;
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #5cf3cf;
+      box-shadow: 0 0 0 4px rgba(92, 243, 207, .14), 0 0 12px #5cf3cf;
+      animation: dotPulse 2.6s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: .65; transform: scale(.88); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .hero-title:focus,
+    .final-title:focus { outline: none; }
+
+    .hero-title {
+      margin: 15px 0 0;
+      font-family: var(--font-display);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      color: #f2fffb;
+      text-wrap: balance;
+    }
+    .title-line {
+      display: block;
+      font-size: clamp(1.3rem, 7vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: .045em;
+      line-height: 1.12;
+      white-space: nowrap;
+      text-shadow: 0 4px 26px rgba(0, 0, 0, .45);
+    }
+    .year-wrap {
+      position: relative;
+      display: block;
+      width: fit-content;
+      margin: 0 auto;
+    }
+    .title-year {
+      display: block;
+      margin: 2px 0 0;
+      font-size: clamp(4.7rem, 22.5vw, 7.1rem);
+      font-weight: 900;
+      line-height: .93;
+      letter-spacing: -.025em;
+      background: linear-gradient(180deg, #fffbe8 0%, #ffe592 36%, #f8bd52 68%, #dc962f 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 26px rgba(255, 196, 84, .32));
+      padding: 0 .04em .04em;
+    }
+    .year-spark {
+      position: absolute;
+      color: var(--gold);
+      filter: drop-shadow(0 0 9px rgba(255, 211, 110, .85));
+      animation: twinkle 3.4s ease-in-out infinite;
+    }
+    .spark-1 { top: 4%; left: -32px; width: 22px; height: 22px; }
+    .spark-2 { bottom: 8%; right: -30px; width: 15px; height: 15px; animation-delay: 1.3s; }
+    .spark-3 { top: 40%; right: -48px; width: 9px; height: 9px; animation-delay: 2.1s; opacity: .8; }
+    @keyframes twinkle {
+      0%, 100% { opacity: .35; transform: scale(.8) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.12) rotate(24deg); }
+    }
+    .title-yearword {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 5px;
+      font-size: clamp(1.15rem, 5.4vw, 1.8rem);
+      font-weight: 700;
+      letter-spacing: .42em;
+      padding-left: .42em;
+      color: #c6ede5;
+    }
+    .title-yearword::before,
+    .title-yearword::after {
+      content: "";
+      width: clamp(22px, 8vw, 46px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(123, 245, 216, .6));
+    }
+    .title-yearword::after { transform: scaleX(-1); }
+
+    .subtitle {
+      max-width: 390px;
+      margin: 14px auto 0;
+      font-size: clamp(.86rem, 3.5vw, .96rem);
+      line-height: 1.6;
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+    .subtitle strong {
+      color: #e9fff9;
+      font-weight: 600;
+    }
+
+    /* ============ 3. КОРПУС ПУЛЬТА ============ */
+    .remote {
+      position: relative;
+      padding: 12px clamp(12px, 3.6vw, 18px) clamp(14px, 4vw, 20px);
+      border-radius: 32px;
+      background: linear-gradient(155deg, rgba(12, 41, 57, .9) 0%, rgba(5, 25, 39, .93) 48%, rgba(4, 32, 34, .92) 100%);
+      border: 1px solid rgba(151, 244, 224, .17);
+      box-shadow:
+        0 32px 70px rgba(0, 0, 0, .48),
+        0 0 70px rgba(25, 190, 160, .08),
+        inset 0 1px 0 rgba(255, 255, 255, .13),
+        inset 0 -1px 0 rgba(0, 0, 0, .4);
+    }
+    .remote::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 18%;
+      right: 18%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(155, 255, 234, .55), transparent);
+      pointer-events: none;
+    }
+
+    .remote-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 4px 11px;
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+    }
+    .remote-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(198, 234, 228, .78);
+      white-space: nowrap;
+    }
+    .remote-brand .svg-icon {
+      width: 15px;
+      height: 15px;
+      color: var(--mint);
+      filter: drop-shadow(0 0 6px rgba(45, 226, 196, .55));
+    }
+    .remote-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-display);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      color: rgba(148, 234, 214, .76);
+      white-space: nowrap;
+    }
+    .signal {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 13px;
+    }
+    .signal i {
+      display: block;
+      width: 3px;
+      border-radius: 2px;
+      background: var(--mint);
+      box-shadow: 0 0 6px rgba(45, 226, 196, .5);
+    }
+    .signal i:nth-child(1) { height: 4px; opacity: .9; }
+    .signal i:nth-child(2) { height: 7px; opacity: .85; }
+    .signal i:nth-child(3) { height: 10px; opacity: .8; }
+    .signal i:nth-child(4) { height: 13px; animation: signalBlink 2.2s steps(2, jump-none) infinite; }
+    @keyframes signalBlink { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding-top: 12px;
+    }
+
+    /* ============ 4. КАРТОЧКИ НАСТРОЕК ============ */
+    .control-card {
+      position: relative;
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .072), rgba(255, 255, 255, .026));
+      border: 1px solid rgba(255, 255, 255, .085);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 10px 24px rgba(0, 0, 0, .14);
+      transition: border-color .3s ease, box-shadow .3s ease, background .3s ease;
+    }
+    .slider-card { padding: 14px 14px 10px; }
+    .card-hit {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      min-height: 74px;
+      margin: 0;
+      padding: 13px 13px;
+      border: 0;
+      border-radius: 22px;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .16s ease, background .25s ease;
+      position: relative;
+      z-index: 1;
+    }
+    @media (hover: hover) {
+      .card-hit:hover { background: rgba(255, 255, 255, .035); }
+      .card-hit:hover .card-icon { transform: translateY(-1px) scale(1.04); }
+    }
+    .card-hit:active { transform: scale(.982); }
+    .card-hit:focus-visible,
+    .slider-card input:focus-visible,
+    .launch-btn:focus-visible,
+    .restart-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .card-icon {
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: linear-gradient(145deg, rgba(45, 226, 196, .24), rgba(45, 226, 196, .06));
+      border: 1px solid rgba(123, 245, 216, .22);
+      color: #8bf7de;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 8px 18px rgba(0, 0, 0, .18);
+      transition: transform .3s var(--ease-spring), background .3s ease, box-shadow .3s ease, color .3s ease, border-color .3s ease;
+    }
+    .card-icon .svg-icon { width: 22px; height: 22px; }
+    .icon-sky {
+      background: linear-gradient(145deg, rgba(101, 173, 255, .26), rgba(101, 173, 255, .06));
+      border-color: rgba(152, 202, 255, .24);
+      color: #a5d2ff;
+    }
+    .icon-green {
+      background: linear-gradient(145deg, rgba(92, 232, 160, .25), rgba(92, 232, 160, .06));
+      border-color: rgba(147, 245, 193, .24);
+      color: #9cf5c4;
+    }
+    .icon-pink {
+      background: linear-gradient(145deg, rgba(255, 143, 171, .25), rgba(255, 143, 171, .06));
+      border-color: rgba(255, 176, 197, .24);
+      color: #ffb4c9;
+    }
+
+    .slider-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+    .card-copy {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .card-label {
+      font-family: var(--font-display);
+      font-size: clamp(.86rem, 3.85vw, .96rem);
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -.005em;
+      color: #f3fffb;
+    }
+    .card-sub {
+      font-size: clamp(.75rem, 3.25vw, .82rem);
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--muted);
+      transition: color .3s ease, text-shadow .3s ease;
+      overflow-wrap: anywhere;
+    }
+
+    /* --- Тумблеры и чекбокс --- */
+    .switch-track {
+      flex: 0 0 auto;
+      position: relative;
+      width: 54px;
+      height: 32px;
+      margin-left: 1px;
+      border-radius: 999px;
+      background: rgba(2, 10, 18, .74);
+      border: 1px solid rgba(255, 255, 255, .13);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, .52);
+      transition: background .35s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+    .switch-knob {
+      position: absolute;
+      top: 50%;
+      left: 3px;
+      width: 24px;
+      height: 24px;
+      margin-top: -12px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #eafffa, #9cc7c1);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .9);
+      transition: transform .4s var(--ease-spring), background .3s ease, box-shadow .3s ease;
+    }
+
+    .checkbox-box {
+      flex: 0 0 auto;
+      width: 28px;
+      height: 28px;
+      margin-left: 1px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      border: 1.5px solid rgba(255, 255, 255, .2);
+      background: rgba(2, 10, 18, .55);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, .38);
+      transition: background .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .checkbox-box .svg-icon {
+      width: 16px;
+      height: 16px;
+      color: #04241f;
+      opacity: 0;
+      transform: scale(.4) rotate(-12deg);
+      transition: opacity .25s ease, transform .35s var(--ease-spring);
+    }
+
+    /* --- Ползунок счастья --- */
+    .slider-card {
+      --range-a: #1db9a4;
+      --range-b: #7bf5d8;
+      --thumb-a: #63efd0;
+      --thumb-b: #0e9e91;
+      --fill: 50%;
+    }
+    .value-badge {
+      flex: 0 0 auto;
+      align-self: flex-start;
+      margin-top: 1px;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 5.8vw, 1.62rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.035em;
+      color: #d8fff4;
+      text-shadow: 0 0 18px rgba(45, 226, 196, .35);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      transition: color .3s ease, text-shadow .3s ease;
+    }
+    .slider-wrap { margin-top: 10px; }
+    .range-input {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      width: 100%;
+      height: 42px;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 12px;
+      touch-action: pan-y;
+    }
+    .range-input::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--range-a) 0%, var(--range-b) var(--fill), rgba(255, 255, 255, .11) var(--fill), rgba(255, 255, 255, .11) 100%);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, .42), 0 0 18px rgba(45, 226, 196, .1);
+    }
+    .range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      margin-top: -11px;
+      border-radius: 50%;
+      border: 4px solid #062a2a;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #c9fff2 30%, var(--thumb-a) 68%, var(--thumb-b) 100%);
+      box-shadow: 0 0 0 1px rgba(160, 255, 236, .5), 0 0 22px rgba(45, 226, 196, .7), 0 5px 12px rgba(0, 0, 0, .45);
+      transition: transform .16s ease, box-shadow .25s ease;
+    }
+    .range-input:active::-webkit-slider-thumb { transform: scale(1.09); }
+    .range-input::-moz-range-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .11);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, .42);
+    }
+    .range-input::-moz-range-progress {
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--range-a), var(--range-b));
+    }
+    .range-input::-moz-range-thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 4px solid #062a2a;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #c9fff2 30%, var(--thumb-a) 68%, var(--thumb-b) 100%);
+      box-shadow: 0 0 0 1px rgba(160, 255, 236, .5), 0 0 22px rgba(45, 226, 196, .7), 0 5px 12px rgba(0, 0, 0, .45);
+    }
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      margin: -1px 2px 0;
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: .09em;
+      color: rgba(190, 224, 222, .45);
+      user-select: none;
+    }
+
+    /* Уровни ползунка */
+    .slider-card[data-level="normal"] .value-badge { color: #d8ebff; text-shadow: 0 0 18px rgba(120, 180, 255, .28); }
+    .slider-card[data-level="normal"] .card-sub { color: #9ec8e8; }
+    .slider-card[data-level="great"] .value-badge { color: #d8fff4; }
+    .slider-card[data-level="great"] .card-sub { color: #8af5db; font-weight: 600; }
+    .slider-card[data-level="max"] {
+      --range-a: #f2ae42;
+      --range-b: #ffe694;
+      --thumb-a: #ffe38f;
+      --thumb-b: #eea236;
+      border-color: rgba(255, 211, 110, .46);
+      background: linear-gradient(145deg, rgba(255, 205, 105, .13), rgba(255, 255, 255, .028));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 12px 30px rgba(0, 0, 0, .2), 0 0 32px rgba(255, 196, 90, .13);
+    }
+    .slider-card[data-level="max"] .value-badge {
+      color: #ffe494;
+      text-shadow: 0 0 22px rgba(255, 202, 92, .55);
+    }
+    .slider-card[data-level="max"] .card-sub {
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: .03em;
+      text-shadow: 0 0 14px rgba(255, 202, 92, .4);
+    }
+    .slider-card[data-level="max"] .card-icon {
+      background: linear-gradient(145deg, rgba(255, 205, 105, .3), rgba(255, 205, 105, .07));
+      border-color: rgba(255, 224, 154, .4);
+      color: #ffe29a;
+      box-shadow: 0 0 24px rgba(255, 196, 90, .24), inset 0 1px 0 rgba(255, 255, 255, .22);
+    }
+    .slider-card.max-pop .value-badge { animation: valuePop .45s var(--ease-spring); }
+    @keyframes valuePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+
+    /* --- Активные состояния: нервы --- */
+    #nervesCard.is-active {
+      border-color: rgba(123, 245, 216, .42);
+      background: linear-gradient(145deg, rgba(45, 226, 196, .14), rgba(255, 255, 255, .03));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .2), 0 0 30px rgba(45, 226, 196, .13), inset 0 1px 0 rgba(255, 255, 255, .12);
+    }
+    #nervesCard.is-active .card-icon {
+      background: linear-gradient(145deg, rgba(45, 226, 196, .34), rgba(45, 226, 196, .1));
+      border-color: rgba(160, 255, 236, .45);
+      color: #c4fff2;
+      box-shadow: 0 0 22px rgba(45, 226, 196, .26), inset 0 1px 0 rgba(255, 255, 255, .22);
+    }
+    #nervesCard.is-active .switch-track {
+      background: linear-gradient(135deg, #2de2c4, #0da59c);
+      border-color: rgba(190, 255, 240, .6);
+      box-shadow: 0 0 18px rgba(45, 226, 196, .42), inset 0 1px 2px rgba(0, 0, 0, .2);
+    }
+    #nervesCard.is-active .switch-knob {
+      transform: translateX(22px);
+      background: linear-gradient(145deg, #ffffff, #d7fff5);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .35), 0 0 12px rgba(255, 255, 255, .55);
+    }
+    #nervesCard.is-active .card-sub {
+      color: #93f7e0;
+      font-weight: 600;
+    }
+    #nervesCard.pop .card-icon { animation: iconPop .45s var(--ease-spring); }
+    @keyframes iconPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.14) rotate(-5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* --- Активные состояния: уборка и готовка --- */
+    #cleaningCard.is-active {
+      border-color: rgba(126, 242, 177, .44);
+      background: linear-gradient(145deg, rgba(86, 232, 154, .15), rgba(255, 255, 255, .03));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .2), 0 0 30px rgba(86, 232, 154, .13), inset 0 1px 0 rgba(255, 255, 255, .12);
+    }
+    #cleaningCard.is-active .card-icon {
+      background: linear-gradient(145deg, rgba(86, 232, 154, .34), rgba(86, 232, 154, .1));
+      border-color: rgba(170, 255, 206, .45);
+      color: #c8ffe1;
+      box-shadow: 0 0 22px rgba(86, 232, 154, .26), inset 0 1px 0 rgba(255, 255, 255, .22);
+    }
+    #cleaningCard.is-active .checkbox-box {
+      background: linear-gradient(135deg, #8af5bc, #2de2c4);
+      border-color: rgba(210, 255, 232, .65);
+      box-shadow: 0 0 18px rgba(94, 234, 166, .45), inset 0 1px 0 rgba(255, 255, 255, .4);
+    }
+    #cleaningCard.is-active .checkbox-box .svg-icon {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+    #cleaningCard.is-active .card-sub {
+      color: #a4f8cb;
+      font-weight: 600;
+      text-shadow: 0 0 14px rgba(94, 234, 166, .28);
+    }
+    #cleaningCard.pop .checkbox-box { animation: checkPop .45s var(--ease-spring); }
+    @keyframes checkPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.18) rotate(-4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    /* --- Карточка сахара и её сопротивление --- */
+    .diet-card { overflow: hidden; }
+    .diet-hit { border-radius: 22px; }
+    .diet-card .card-sub { transition: color .25s ease, text-shadow .25s ease, font-weight .25s ease; }
+    .diet-card[data-attempt="1"] .card-sub,
+    .diet-card[data-attempt="2"] .card-sub {
+      color: var(--pink-soft);
+      font-weight: 600;
+      text-shadow: 0 0 14px rgba(255, 143, 171, .28);
+    }
+    .diet-card.is-resisting .switch-track {
+      background: rgba(255, 143, 171, .14);
+      border-color: rgba(255, 143, 171, .6);
+      box-shadow: 0 0 18px rgba(255, 143, 171, .26), inset 0 2px 5px rgba(0, 0, 0, .4);
+    }
+    .diet-card.is-resisting .switch-knob {
+      background: linear-gradient(145deg, #fff0f4, #ffb3c9);
+      animation: knobNo .5s ease both;
+    }
+    .diet-card.is-resisting .card-icon {
+      border-color: rgba(255, 176, 197, .6);
+      box-shadow: 0 0 22px rgba(255, 143, 171, .28), inset 0 1px 0 rgba(255, 255, 255, .2);
+    }
+    @keyframes knobNo {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-4px) rotate(-14deg); }
+      45% { transform: translateX(4px) rotate(12deg); }
+      70% { transform: translateX(-2px) rotate(-6deg); }
+      88% { transform: translateX(2px) rotate(4deg); }
+    }
+    .diet-card.resist-one { animation: resistOne .7s ease both; }
+    .diet-card.resist-two { animation: resistTwo .74s ease both; }
+    @keyframes resistOne {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      13% { transform: translate3d(-9px, -5px, 0) rotate(-1.2deg); }
+      27% { transform: translate3d(8px, 0, 0) rotate(1deg); }
+      43% { transform: translate3d(-6px, -4px, 0) rotate(-.8deg); }
+      59% { transform: translate3d(5px, 0, 0) rotate(.6deg); }
+      76% { transform: translate3d(-3px, 0, 0) rotate(-.3deg); }
+    }
+    @keyframes resistTwo {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      11% { transform: translate3d(9px, -7px, 0) rotate(1.5deg); }
+      25% { transform: translate3d(-10px, -2px, 0) rotate(-1.2deg); }
+      41% { transform: translate3d(7px, -5px, 0) rotate(1deg); }
+      57% { transform: translate3d(-6px, 0, 0) rotate(-.8deg); }
+      73% { transform: translate3d(4px, -1px, 0) rotate(.4deg); }
+      88% { transform: translate3d(-2px, 0, 0) rotate(-.2deg); }
+    }
+
+    /* Режим без сахара сломан: кнопка трещит, тумблер разлетается, ничего не загорается */
+    .diet-card.is-breaking { animation: breakShake .46s ease both; }
+    @keyframes breakShake {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      10% { transform: translate3d(-5px, 2px, 0) rotate(-1.3deg); }
+      20% { transform: translate3d(5px, -2px, 0) rotate(1.3deg); }
+      32% { transform: translate3d(-4px, 1px, 0) rotate(-1deg); }
+      44% { transform: translate3d(4px, -1px, 0) rotate(.9deg); }
+      58% { transform: translate3d(-3px, 1px, 0) rotate(-.6deg); }
+      74% { transform: translate3d(2px, 0, 0) rotate(.4deg); }
+    }
+
+    .diet-card .switch-track { z-index: 3; }
+    .diet-card .card-icon,
+    .diet-card .card-copy {
+      position: relative;
+      z-index: 3;
+    }
+    .diet-crack {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .diet-crack path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 430;
+      stroke-dashoffset: 430;
+      vector-effect: non-scaling-stroke;
+    }
+    .diet-crack .crack-shadow { stroke: rgba(2, 9, 16, .92); stroke-width: 4.6; }
+    .diet-crack .crack-line { stroke: rgba(255, 204, 217, .95); stroke-width: 1.9; }
+    .diet-card.is-broken .diet-crack { opacity: 1; }
+    .diet-card.is-broken .crack-shadow { animation: crackDraw .55s ease-out .06s forwards; }
+    .diet-card.is-broken .crack-line { animation: crackDraw .55s ease-out .1s forwards; }
+    @keyframes crackDraw { to { stroke-dashoffset: 0; } }
+
+    .break-flash {
+      position: absolute;
+      top: 5px;
+      right: 28px;
+      z-index: 4;
+      font-size: 23px;
+      line-height: 1;
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: center;
+    }
+    .diet-card.is-broken .break-flash { animation: breakFlash .85s ease-out both; }
+    @keyframes breakFlash {
+      0% { opacity: 0; transform: scale(.3) rotate(-25deg); }
+      22% { opacity: 1; transform: scale(1.35) rotate(8deg); }
+      58% { opacity: 1; transform: scale(1.05) rotate(-4deg); }
+      100% { opacity: 0; transform: translateY(-10px) scale(1.5) rotate(12deg); }
+    }
+
+    .diet-card.is-broken {
+      border-style: dashed;
+      border-color: rgba(255, 143, 171, .48);
+      background: linear-gradient(145deg, rgba(43, 29, 43, .62) 0%, rgba(9, 24, 35, .84) 55%, rgba(255, 122, 162, .05) 100%);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .07);
+    }
+    .diet-card.is-broken .card-icon {
+      background: linear-gradient(145deg, rgba(255, 143, 171, .18), rgba(255, 143, 171, .04));
+      border-color: rgba(255, 176, 197, .28);
+      color: #ffb8cc;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12);
+      transform: rotate(-9deg);
+    }
+    .diet-card.is-broken .card-label {
+      text-shadow: 0 1px 2px #06131e, 0 0 7px #06131e;
+    }
+    .diet-card.is-broken .card-sub {
+      color: #ffe3ea;
+      font-weight: 700;
+      letter-spacing: .045em;
+      text-transform: uppercase;
+      font-size: clamp(.72rem, 3.1vw, .8rem);
+      text-shadow:
+        0 1px 0 #06131e, 0 -1px 0 #06131e, 1px 0 0 #06131e, -1px 0 0 #06131e,
+        0 0 6px #06131e, 0 0 9px #06131e;
+    }
+    .diet-card.is-broken .switch-track {
+      background: linear-gradient(90deg, rgba(255, 143, 171, .24) 0 45%, transparent 45% 55%, rgba(255, 143, 171, .17) 55% 100%);
+      border-color: rgba(255, 143, 171, .34);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, .5);
+      transform: rotate(-5deg);
+      overflow: visible;
+    }
+    .diet-card.is-broken .switch-track::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -5px;
+      bottom: -5px;
+      width: 16px;
+      margin-left: -8px;
+      z-index: 2;
+      background: #0a1e28;
+      clip-path: polygon(48% 0, 72% 14%, 36% 30%, 78% 48%, 40% 66%, 68% 82%, 48% 100%, 30% 100%, 10% 82%, 44% 66%, 6% 48%, 46% 30%, 12% 14%, 34% 0);
+    }
+    .diet-card.is-broken .switch-knob {
+      left: 5px;
+      animation: knobBreak .62s cubic-bezier(.3, .7, .4, 1) both;
+      background: linear-gradient(145deg, #ffe7ee, #ff9bb6);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, .5);
+      transition: none;
+    }
+    @keyframes knobBreak {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+      32% { transform: translate(11px, -15px) rotate(70deg) scale(1.08); opacity: 1; }
+      58% { transform: translate(19px, -2px) rotate(120deg) scale(1); opacity: 1; }
+      100% { transform: translate(25px, 13px) rotate(162deg) scale(.92); opacity: .95; }
+    }
+    .diet-card.is-broken.is-celebrating { animation: brokenRattle .5s ease; }
+    @keyframes brokenRattle {
+      0%, 100% { transform: rotate(0deg) translateX(0); }
+      20% { transform: rotate(-.6deg) translateX(-2px); }
+      45% { transform: rotate(.5deg) translateX(2px); }
+      70% { transform: rotate(-.3deg) translateX(-1px); }
+    }
+
+    .diet-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 0 11px 11px;
+      padding: 11px 12px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(255, 211, 110, .19), rgba(255, 122, 162, .17));
+      border: 1px solid rgba(255, 214, 140, .38);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15), 0 8px 22px rgba(0, 0, 0, .16);
+      color: #fff2dc;
+      font-size: clamp(.76rem, 3.3vw, .82rem);
+      line-height: 1.48;
+      animation: bannerIn .5s var(--ease-spring) both;
+    }
+    .diet-banner[hidden] { display: none; }
+    .banner-emoji {
+      flex: 0 0 auto;
+      font-size: 21px;
+      line-height: 1.15;
+    }
+    .diet-banner p { margin: 0; min-width: 0; }
+    .diet-banner strong {
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: #ffe28e;
+    }
+    @keyframes bannerIn {
+      0% { opacity: 0; transform: translateY(-8px) scale(.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ============ 4.5. НОВОГОДНИЙ КВЕСТ ============ */
+    .quest-panel {
+      position: relative;
+      margin-top: 14px;
+      padding: 15px clamp(11px, 3.4vw, 17px) 15px;
+      border-radius: 32px;
+      background: linear-gradient(155deg, rgba(13, 42, 56, .9) 0%, rgba(5, 24, 39, .93) 50%, rgba(5, 36, 35, .92) 100%);
+      border: 1px solid rgba(151, 244, 224, .17);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, .42), 0 0 60px rgba(25, 190, 160, .07), inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 -1px 0 rgba(0, 0, 0, .4);
+    }
+    .quest-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 18%;
+      right: 18%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 222, 154, .55), transparent);
+      pointer-events: none;
+    }
+    .quest-head { padding: 2px 3px 0; }
+    .quest-head-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .quest-kicker {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .quest-kicker .svg-icon {
+      width: 13px;
+      height: 13px;
+      color: var(--gold);
+      filter: drop-shadow(0 0 6px rgba(255, 211, 110, .6));
+    }
+    .quest-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.06rem, 4.8vw, 1.34rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -.01em;
+      color: #f2fffb;
+    }
+    .quest-counter {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+      padding: 7px 10px;
+      border-radius: 13px;
+      background: rgba(255, 211, 110, .08);
+      border: 1px solid rgba(255, 211, 110, .24);
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 226, 160, .72);
+      white-space: nowrap;
+    }
+    .quest-counter strong {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+    .quest-intro {
+      margin: 9px 0 0;
+      font-size: clamp(.76rem, 3.25vw, .82rem);
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .quest-panel.is-complete .quest-intro { color: #b6f8e8; }
+    .quest-segments {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .quest-seg {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .09);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, .35);
+      transition: background .4s ease, box-shadow .4s ease;
+    }
+    .quest-seg.is-done {
+      background: linear-gradient(90deg, #2de2c4, #8af5bc);
+      box-shadow: 0 0 10px rgba(45, 226, 196, .45);
+    }
+    .quest-seg.is-current {
+      background: linear-gradient(90deg, rgba(255, 211, 110, .9), rgba(255, 211, 110, .28));
+      box-shadow: 0 0 10px rgba(255, 211, 110, .25);
+    }
+    .quest-skip-zone {
+      position: relative;
+      height: 32px;
+      margin-top: 7px;
+      overflow: hidden;
+    }
+    .quest-skip-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      max-width: calc(100% - 4px);
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px dashed rgba(155, 205, 202, .26);
+      background: transparent;
+      color: rgba(183, 221, 217, .62);
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: .04em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform .34s var(--ease-spring), color .25s ease, border-color .25s ease, opacity .3s ease;
+      touch-action: manipulation;
+    }
+    .quest-skip-btn.is-dodging {
+      color: #ffd0dd;
+      border-color: rgba(255, 143, 171, .45);
+    }
+    .quest-skip-btn.is-tired {
+      opacity: .74;
+      cursor: default;
+      border-style: solid;
+    }
+
+    .quest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .quest-card {
+      overflow: hidden;
+      border-radius: 21px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .026));
+      border: 1px solid rgba(255, 255, 255, .085);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 8px 20px rgba(0, 0, 0, .13);
+      transition: border-color .3s ease, background .3s ease, box-shadow .3s ease, opacity .3s ease;
+    }
+    .quest-card.is-active {
+      border-color: rgba(255, 211, 110, .3);
+      background: linear-gradient(150deg, rgba(255, 211, 110, .075), rgba(255, 255, 255, .035) 45%, rgba(45, 226, 196, .04));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), 0 12px 28px rgba(0, 0, 0, .18), 0 0 26px rgba(255, 196, 90, .06);
+    }
+    .quest-card.is-active.is-done { border-color: rgba(123, 245, 216, .36); }
+    .quest-card.is-done:not(.is-active) { opacity: .86; }
+    .quest-card.is-locked { opacity: .58; }
+
+    .quest-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+    }
+    .quest-num {
+      flex: 0 0 34px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .1);
+      color: rgba(206, 236, 232, .7);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 800;
+      transition: background .3s ease, border-color .3s ease, color .3s ease, box-shadow .3s ease;
+    }
+    .quest-card.is-active .quest-num {
+      background: linear-gradient(145deg, #ffe9a6, #ffc95c);
+      border-color: rgba(255, 240, 200, .65);
+      color: #3d2a05;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, .25), 0 0 18px rgba(255, 203, 100, .25);
+    }
+    .quest-card.is-done .quest-num {
+      background: linear-gradient(145deg, rgba(123, 245, 216, .36), rgba(45, 226, 196, .14));
+      border-color: rgba(123, 245, 216, .4);
+      color: #dcfff6;
+      box-shadow: none;
+    }
+    .quest-head-copy {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .quest-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(.82rem, 3.6vw, .92rem);
+      font-weight: 700;
+      line-height: 1.3;
+      color: #f2fffb;
+      outline: none;
+    }
+    .quest-state {
+      font-size: clamp(.69rem, 2.95vw, .75rem);
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--muted);
+    }
+    .quest-card.is-active:not(.is-done) .quest-state { color: #ffe0a0; }
+    .quest-card.is-done .quest-state { color: #96f5dc; font-weight: 600; }
+    .quest-mark {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: rgba(2, 10, 18, .35);
+      border: 1px solid rgba(255, 255, 255, .07);
+      color: rgba(190, 220, 218, .55);
+    }
+    .quest-mark .svg-icon { width: 15px; height: 15px; }
+    .quest-mark .mark-check { display: none; }
+    .quest-mark .mark-lock { display: block; }
+    .quest-mark::before {
+      content: "";
+      display: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(255, 211, 110, .12), 0 0 10px rgba(255, 211, 110, .7);
+      animation: dotPulse 1.8s ease-in-out infinite;
+    }
+    .quest-card.is-active .quest-mark { border-color: rgba(255, 211, 110, .25); }
+    .quest-card.is-active .quest-mark .mark-lock { display: none; }
+    .quest-card.is-active:not(.is-done) .quest-mark::before { display: block; }
+    .quest-card.is-done .quest-mark {
+      background: rgba(45, 226, 196, .15);
+      border-color: rgba(123, 245, 216, .32);
+      color: #c1fff2;
+    }
+    .quest-card.is-done .quest-mark .mark-lock { display: none; }
+    .quest-card.is-done .quest-mark .mark-check { display: block; }
+
+    .quest-body {
+      padding: 11px 12px 13px;
+      border-top: 1px solid rgba(255, 255, 255, .065);
+    }
+    .quest-desc {
+      margin: 0 0 11px;
+      font-size: clamp(.755rem, 3.15vw, .81rem);
+      line-height: 1.58;
+      color: #b7d5d4;
+    }
+    .quest-status {
+      min-height: 2.8em;
+      margin: 10px 0 0;
+      font-size: clamp(.73rem, 3vw, .79rem);
+      font-weight: 500;
+      line-height: 1.4;
+      color: #c9ede4;
+    }
+    .quest-done-panel {
+      margin-top: 13px;
+      padding: 15px 12px 13px;
+      border-radius: 17px;
+      border: 1px solid rgba(123, 245, 216, .28);
+      background: linear-gradient(145deg, rgba(45, 226, 196, .12), rgba(255, 211, 110, .08));
+      text-align: center;
+      animation: doneIn .5s var(--ease-spring) both;
+    }
+    @keyframes doneIn {
+      0% { opacity: 0; transform: translateY(10px) scale(.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .done-icon {
+      margin-bottom: 5px;
+      font-size: 34px;
+      line-height: 1;
+    }
+    .done-title {
+      margin: 0 0 5px;
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 4.3vw, 1.14rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: #f4fffb;
+    }
+    .done-text {
+      margin: 0;
+      font-size: clamp(.75rem, 3.15vw, .81rem);
+      line-height: 1.55;
+      color: #c4e3df;
+    }
+    .done-medal {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin: 2px 0 8px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 220, 150, .45);
+      background: linear-gradient(135deg, rgba(255, 211, 110, .22), rgba(255, 170, 100, .12));
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: #ffe39a;
+    }
+    .btn-next {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      min-height: 48px;
+      margin: 13px 0 0;
+      padding: 11px 13px;
+      border: 0;
+      border-radius: 15px;
+      background: linear-gradient(120deg, #7bf5d8 0%, #2de2c4 55%, #f8cf73 100%);
+      color: #03211e;
+      font-family: var(--font-display);
+      font-size: clamp(.76rem, 3.25vw, .84rem);
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(15, 172, 150, .24), inset 0 1px 0 rgba(255, 255, 255, .35);
+      transition: transform .16s ease, filter .25s ease;
+      touch-action: manipulation;
+    }
+    .btn-next:active { transform: scale(.98); }
+    @media (hover: hover) { .btn-next:hover { filter: brightness(1.06); } }
+    .btn-launch-next {
+      background: linear-gradient(120deg, #ffd36e 0%, #f8b95a 45%, #ff9bb9 100%);
+      color: #3a1d0b;
+      box-shadow: 0 10px 24px rgba(255, 170, 100, .25), inset 0 1px 0 rgba(255, 255, 255, .45);
+    }
+
+    /* --- Испытание 1: убегающая кнопка --- */
+    .chase-arena {
+      position: relative;
+      height: 154px;
+      overflow: hidden;
+      border-radius: 17px;
+      border: 1px solid rgba(255, 255, 255, .075);
+      background:
+        radial-gradient(80% 100% at 20% 0%, rgba(45, 226, 196, .14), transparent 60%),
+        radial-gradient(70% 90% at 100% 100%, rgba(255, 211, 110, .12), transparent 65%),
+        rgba(2, 13, 22, .58);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, .28);
+    }
+    .chase-arena::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(123, 245, 216, .18) 1px, transparent 1.2px);
+      background-size: 18px 18px;
+      opacity: .45;
+      pointer-events: none;
+    }
+    .arena-spark {
+      position: absolute;
+      color: rgba(255, 211, 110, .55);
+      font-size: 12px;
+      pointer-events: none;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    .as-1 { left: 9%; top: 16%; }
+    .as-2 { right: 10%; top: 22%; font-size: 10px; animation-delay: 1s; }
+    .as-3 { left: 16%; bottom: 16%; font-size: 9px; color: rgba(123, 245, 216, .55); animation-delay: 1.8s; }
+    .arena-word {
+      position: absolute;
+      left: 50%;
+      bottom: 9px;
+      transform: translateX(-50%);
+      font-family: var(--font-display);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(185, 225, 220, .3);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .chase-btn {
+      position: absolute;
+      left: 0;
+      top: 0;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      max-width: calc(100% - 14px);
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe28f 0%, #ffc85a 55%, #7bf5d8 135%);
+      color: #34230a;
+      font-family: var(--font-display);
+      font-size: clamp(.74rem, 3.2vw, .82rem);
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, .35), 0 0 18px rgba(255, 203, 100, .22), inset 0 1px 0 rgba(255, 255, 255, .55);
+      transition: left .26s cubic-bezier(.2, .9, .3, 1.3), top .26s cubic-bezier(.2, .9, .3, 1.3), transform .16s ease, background .3s ease, box-shadow .3s ease;
+      touch-action: manipulation;
+    }
+    .chase-btn:active { transform: scale(.95); }
+    .chase-btn .chase-emoji { font-size: 1.15em; line-height: 1; }
+    .chase-btn.is-tired {
+      background: linear-gradient(135deg, #ffd9e3, #ffadc4 55%, #ffe1a0);
+      color: #3c1a25;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .3), 0 0 16px rgba(255, 143, 171, .22), inset 0 1px 0 rgba(255, 255, 255, .55);
+    }
+    .chase-btn.is-caught {
+      background: linear-gradient(135deg, #8af5bc, #2de2c4);
+      color: #03211e;
+      opacity: .95;
+      cursor: default;
+    }
+    .chase-arena.is-caught {
+      border-color: rgba(123, 245, 216, .35);
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, .28), 0 0 24px rgba(45, 226, 196, .1);
+    }
+
+    /* --- Испытание 2: мандариновая охота --- */
+    .mandarin-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .mandarin-count {
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: #ffe0a0;
+    }
+    .mandarin-note {
+      font-size: 9.5px;
+      color: rgba(180, 218, 214, .55);
+      white-space: nowrap;
+    }
+    .mandarin-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .mandarin-tile {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1 / 1;
+      min-height: 48px;
+      margin: 0;
+      padding: 0;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, .09);
+      background: linear-gradient(145deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .025));
+      color: rgba(190, 230, 225, .48);
+      font-size: clamp(1.25rem, 5.5vw, 1.55rem);
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 4px 10px rgba(0, 0, 0, .15);
+      transition: transform .18s var(--ease-spring), border-color .25s ease, background .25s ease, box-shadow .25s ease;
+      touch-action: manipulation;
+    }
+    .mandarin-tile .tile-emoji {
+      display: block;
+      line-height: 1;
+      transform: scale(.8);
+      transition: transform .25s var(--ease-spring), opacity .25s ease;
+    }
+    @media (hover: hover) {
+      .mandarin-tile:not(:disabled):hover {
+        border-color: rgba(123, 245, 216, .35);
+        background: rgba(255, 255, 255, .09);
+      }
+    }
+    .mandarin-tile:not(:disabled):active { transform: scale(.94); }
+    .mandarin-tile.is-found {
+      border-color: rgba(255, 211, 110, .6);
+      background: linear-gradient(145deg, rgba(255, 196, 90, .25), rgba(255, 143, 90, .08));
+      box-shadow: 0 0 18px rgba(255, 190, 90, .18), inset 0 1px 0 rgba(255, 255, 255, .18);
+      cursor: default;
+    }
+    .mandarin-tile.is-found .tile-emoji {
+      transform: scale(1.04);
+      animation: tilePop .45s var(--ease-spring);
+    }
+    .mandarin-tile.is-miss {
+      border-color: rgba(255, 255, 255, .055);
+      background: rgba(2, 12, 20, .35);
+      color: rgba(190, 220, 220, .75);
+      cursor: default;
+    }
+    .mandarin-tile.is-miss .tile-emoji {
+      transform: scale(.9);
+      opacity: .62;
+    }
+    @keyframes tilePop {
+      0% { transform: scale(.6) rotate(-12deg); }
+      55% { transform: scale(1.2) rotate(6deg); }
+      100% { transform: scale(1.04) rotate(0deg); }
+    }
+
+    /* --- Испытание 3: три шара с предсказаниями --- */
+    .wish-balls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .wish-ball {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      padding: 11px 4px 9px;
+      border-radius: 17px;
+      border: 1px solid rgba(255, 255, 255, .085);
+      background: rgba(255, 255, 255, .035);
+      color: inherit;
+      cursor: pointer;
+      transition: transform .18s ease, border-color .25s ease, background .25s ease;
+      touch-action: manipulation;
+    }
+    .wish-ball:active { transform: scale(.96); }
+    .wish-ball:disabled { cursor: default; }
+    @media (hover: hover) {
+      .wish-ball:not(:disabled):hover { border-color: rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .06); }
+    }
+    .ball-orb {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .28);
+      box-shadow:
+        inset -7px -9px 14px rgba(0, 0, 0, .28),
+        inset 4px 5px 10px rgba(255, 255, 255, .28),
+        0 8px 16px rgba(0, 0, 0, .28);
+      transition: transform .35s var(--ease-spring), box-shadow .35s ease, filter .35s ease;
+    }
+    .ball-orb::before {
+      content: "";
+      position: absolute;
+      top: 9px;
+      left: 13px;
+      width: 16px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .5);
+      filter: blur(1px);
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+    .ball-orb::after {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      width: 16px;
+      height: 7px;
+      margin-left: -8px;
+      border-radius: 4px 4px 2px 2px;
+      background: linear-gradient(180deg, #ffe6a8, #c8902e);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .35);
+      pointer-events: none;
+    }
+    .ball-gold .ball-orb {
+      background: radial-gradient(circle at 35% 28%, #fff6d0 0%, #ffd36e 38%, #e89a2e 100%);
+      color: #5a3907;
+    }
+    .ball-rose .ball-orb {
+      background: radial-gradient(circle at 35% 28%, #ffe3ec 0%, #ff9bb9 40%, #d85b88 100%);
+      color: #5c1d36;
+    }
+    .ball-mint .ball-orb {
+      background: radial-gradient(circle at 35% 28%, #e4fff8 0%, #6eefd2 40%, #149d92 100%);
+      color: #063b36;
+    }
+    .ball-glyph {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+    }
+    .ball-label {
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: rgba(215, 243, 238, .74);
+      white-space: nowrap;
+    }
+    .wish-ball.is-open {
+      border-color: rgba(255, 211, 110, .36);
+      background: rgba(255, 211, 110, .06);
+    }
+    .wish-ball.is-open .ball-orb {
+      transform: translateY(-2px) scale(1.04);
+      filter: saturate(1.15) brightness(1.06);
+      box-shadow:
+        inset -7px -9px 14px rgba(0, 0, 0, .22),
+        inset 4px 5px 10px rgba(255, 255, 255, .34),
+        0 0 22px rgba(255, 205, 110, .32),
+        0 8px 16px rgba(0, 0, 0, .28);
+    }
+    .wish-ball.is-open .ball-label { color: #ffe2a0; }
+
+    .wish-reveal {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-height: 96px;
+      margin-top: 11px;
+      padding: 11px 12px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 211, 110, .2);
+      background: linear-gradient(145deg, rgba(255, 211, 110, .1), rgba(45, 226, 196, .055));
+      color: #f4ead4;
+      font-size: clamp(.77rem, 3.2vw, .825rem);
+      line-height: 1.55;
+    }
+    .wish-reveal p { margin: 0; min-width: 0; }
+    .wish-reveal.is-fresh p { animation: wishFade .38s ease both; }
+    @keyframes wishFade {
+      0% { opacity: 0; transform: translateY(5px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .wish-quote {
+      flex: 0 0 auto;
+      margin-top: -3px;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 32px;
+      line-height: 1;
+      color: rgba(255, 211, 110, .75);
+    }
+    .wish-progress {
+      margin: 8px 2px 0;
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(188, 226, 222, .58);
+    }
+
+    /* --- Испытание 4: новогодний блиц --- */
+    .quiz-card {
+      padding: 12px;
+      border-radius: 17px;
+      border: 1px solid rgba(255, 255, 255, .075);
+      background: rgba(2, 13, 22, .42);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, .2);
+    }
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: rgba(255, 222, 154, .82);
+    }
+    .quiz-dots { display: inline-flex; gap: 4px; }
+    .quiz-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .14);
+      transition: background .3s ease, box-shadow .3s ease, transform .3s ease;
+    }
+    .quiz-dot.is-done {
+      background: var(--mint);
+      box-shadow: 0 0 7px rgba(45, 226, 196, .5);
+    }
+    .quiz-dot.is-current {
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(255, 211, 110, .6);
+      transform: scale(1.2);
+    }
+    .quiz-question {
+      min-height: 2.7em;
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(.9rem, 3.9vw, 1rem);
+      font-weight: 700;
+      line-height: 1.35;
+      color: #f4fffb;
+      outline: none;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 46px;
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, .11);
+      background: rgba(255, 255, 255, .045);
+      color: #e4faf5;
+      font-family: var(--font-body);
+      font-size: clamp(.78rem, 3.25vw, .84rem);
+      font-weight: 500;
+      line-height: 1.35;
+      text-align: left;
+      cursor: pointer;
+      transition: transform .15s ease, border-color .25s ease, background .25s ease, opacity .25s ease;
+      touch-action: manipulation;
+    }
+    .quiz-option::before {
+      content: "";
+      flex: 0 0 15px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, .3);
+      background: rgba(2, 12, 20, .4);
+      transition: background .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    @media (hover: hover) {
+      .quiz-option:not(:disabled):hover {
+        border-color: rgba(123, 245, 216, .4);
+        background: rgba(45, 226, 196, .09);
+      }
+    }
+    .quiz-option:not(:disabled):active { transform: scale(.985); }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-options.is-answered .quiz-option:not(.is-chosen) { opacity: .42; }
+    .quiz-option.is-chosen {
+      border-color: rgba(255, 220, 150, .58);
+      background: linear-gradient(135deg, rgba(45, 226, 196, .2), rgba(255, 211, 110, .18));
+      color: #ffffff;
+    }
+    .quiz-option.is-chosen::before {
+      background: var(--gold);
+      border-color: rgba(255, 244, 210, .8);
+      box-shadow: 0 0 0 3px rgba(255, 211, 110, .15), inset 0 0 0 3px #2a1d07;
+    }
+    .quiz-reaction {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      border: 1px solid rgba(123, 245, 216, .24);
+      background: rgba(45, 226, 196, .1);
+      color: #d8f9f0;
+      font-size: clamp(.75rem, 3.1vw, .81rem);
+      line-height: 1.5;
+      animation: fadeUpSmall .35s ease both;
+    }
+    .quiz-reaction::before {
+      content: "✨";
+      flex: 0 0 auto;
+      font-size: 15px;
+      line-height: 1.25;
+    }
+    .quiz-next-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      min-height: 46px;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1px solid rgba(123, 245, 216, .36);
+      background: rgba(45, 226, 196, .16);
+      color: #dffef6;
+      font-family: var(--font-display);
+      font-size: clamp(.76rem, 3.2vw, .83rem);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .25s ease, transform .15s ease;
+      touch-action: manipulation;
+    }
+    @media (hover: hover) { .quiz-next-btn:hover { background: rgba(45, 226, 196, .25); } }
+    .quiz-next-btn:active { transform: scale(.985); }
+    @keyframes fadeUpSmall {
+      0% { opacity: 0; transform: translateY(5px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- Общие утилиты и фокусы для новых элементов --- */
+    [hidden] { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .quest-skip-btn:focus-visible,
+    .chase-btn:focus-visible,
+    .mandarin-tile:focus-visible,
+    .wish-ball:focus-visible,
+    .btn-next:focus-visible,
+    .quiz-option:focus-visible,
+    .quiz-next-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    /* ============ 5. ГОТОВНОСТЬ И ЗАПУСК ============ */
+    .launch-panel {
+      position: relative;
+      margin-top: 14px;
+      padding: 15px clamp(12px, 3.6vw, 18px) 16px;
+      border-radius: 30px;
+      background: linear-gradient(155deg, rgba(12, 41, 57, .88) 0%, rgba(5, 25, 39, .92) 50%, rgba(5, 38, 34, .9) 100%);
+      border: 1px solid rgba(151, 244, 224, .16);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, .42), 0 0 60px rgba(25, 190, 160, .07), inset 0 1px 0 rgba(255, 255, 255, .11);
+    }
+    .launch-zone { margin-top: 0; }
+
+    .readiness { padding: 0 3px 12px; }
+    .readiness-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(196, 231, 226, .68);
+    }
+    .readiness-count {
+      color: var(--mint);
+      letter-spacing: .04em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .readiness-bar {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .09);
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, .42);
+    }
+    .readiness-fill {
+      display: block;
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #1fbfa8, #7bf5d8 60%, #ffd36e);
+      box-shadow: 0 0 12px rgba(45, 226, 196, .55);
+      transition: width .55s var(--ease-out);
+    }
+    .readiness-hint {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 8px 0 0;
+      font-size: clamp(.74rem, 3.2vw, .8rem);
+      line-height: 1.4;
+      color: var(--muted);
+      transition: color .3s ease;
+    }
+    .readiness.is-settings-done .readiness-count { color: var(--gold); }
+    .readiness.is-ready .readiness-hint { color: #a5f7e3; }
+    .readiness.is-ready .readiness-count { color: var(--gold); }
+
+    .launch-wrap {
+      position: relative;
+      isolation: isolate;
+      border-radius: 24px;
+    }
+    .launch-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 7px 20px;
+      z-index: -1;
+      border-radius: 26px;
+      background: linear-gradient(120deg, #2de2c4, #ffd36e);
+      filter: blur(18px);
+      opacity: .34;
+      animation: launchGlow 2.8s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+    .launch-wrap.is-ready::before { opacity: .55; }
+    @keyframes launchGlow {
+      0%, 100% { transform: scale(.96); opacity: .28; }
+      50% { transform: scale(1.04); opacity: .6; }
+    }
+    .launch-wrap.is-nudging { animation: buttonNudge .42s ease; }
+    @keyframes buttonNudge {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(2px); }
+    }
+
+    .launch-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 70px;
+      margin: 0;
+      padding: 16px 14px;
+      border: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      cursor: pointer;
+      background: linear-gradient(120deg, #7bf5d8 0%, #2de2c4 38%, #f8cf73 100%);
+      color: #03211e;
+      font-family: var(--font-display);
+      font-size: clamp(.98rem, 4.5vw, 1.2rem);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: .015em;
+      text-align: center;
+      box-shadow:
+        0 14px 34px rgba(15, 172, 150, .3),
+        0 0 0 1px rgba(255, 255, 255, .28) inset,
+        0 -3px 0 rgba(4, 50, 46, .22) inset,
+        0 0 30px rgba(45, 226, 196, .16);
+      filter: saturate(.84) brightness(.93);
+      transition: transform .16s ease, filter .35s ease, box-shadow .35s ease;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .launch-wrap.is-ready .launch-btn {
+      filter: none;
+      box-shadow:
+        0 16px 38px rgba(15, 172, 150, .36),
+        0 0 0 1px rgba(255, 255, 255, .36) inset,
+        0 -3px 0 rgba(4, 50, 46, .22) inset,
+        0 0 36px rgba(255, 211, 110, .2);
+    }
+    .launch-btn::after {
+      content: "";
+      position: absolute;
+      top: -30%;
+      bottom: -30%;
+      left: 0;
+      width: 26%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .55), transparent);
+      transform: skewX(-22deg) translateX(-220%);
+      animation: launchShimmer 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes launchShimmer {
+      0%, 52% { transform: skewX(-22deg) translateX(-220%); }
+      88%, 100% { transform: skewX(-22deg) translateX(650%); }
+    }
+    @media (hover: hover) {
+      .launch-btn:hover { transform: translateY(-2px); filter: none; }
+    }
+    .launch-btn:active { transform: translateY(1px) scale(.985); }
+    .launch-btn:disabled { cursor: default; }
+    .launch-btn .launch-label { position: relative; z-index: 1; }
+    .launch-rocket {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      font-size: 1.2em;
+      line-height: 1;
+      animation: rocketWiggle 2.4s ease-in-out infinite;
+    }
+    @keyframes rocketWiggle {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      45% { transform: translate(2px, -3px) rotate(8deg); }
+      60% { transform: translate(1px, -1px) rotate(2deg); }
+    }
+
+    .app-footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 11.5px;
+      line-height: 1.5;
+      letter-spacing: .02em;
+      color: rgba(180, 216, 216, .52);
+    }
+    .app-footer .heart { color: #ff8fab; }
+
+    /* ============ 6. ФИНАЛЬНАЯ ОТКРЫТКА ============ */
+    .final-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      background:
+        radial-gradient(110% 55% at 50% -5%, rgba(24, 90, 104, .42) 0%, transparent 60%),
+        radial-gradient(80% 45% at 100% 35%, rgba(16, 185, 129, .13) 0%, transparent 65%),
+        linear-gradient(180deg, rgba(4, 16, 31, .78) 0%, rgba(4, 22, 34, .84) 45%, rgba(3, 32, 31, .9) 100%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .6s ease, visibility 0s linear .6s;
+    }
+    .final-screen.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity .6s ease, visibility 0s linear 0s;
+    }
+    .final-inner {
+      width: min(100% - 24px, 500px);
+      margin: 0 auto;
+      padding: calc(58px + env(safe-area-inset-top)) 0 calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .final-card-wrap { position: relative; }
+    .final-badge {
+      position: absolute;
+      top: -31px;
+      left: 50%;
+      z-index: 3;
+      width: 62px;
+      height: 62px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff5cc 0%, #ffd36e 46%, #e5a03c 100%);
+      border: 4px solid #06232d;
+      color: #06302e;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .42), 0 0 30px rgba(255, 203, 100, .45), inset 0 1px 0 rgba(255, 255, 255, .7);
+      transform: translateX(-50%);
+    }
+    .final-badge .svg-icon { width: 29px; height: 29px; }
+    .final-screen.is-active .final-badge {
+      animation: badgeIn .8s var(--ease-spring) both .18s;
+    }
+    @keyframes badgeIn {
+      0% { opacity: 0; transform: translateX(-50%) scale(.3) rotate(-45deg); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1) rotate(0deg); }
+    }
+
+    .final-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 34px clamp(16px, 5.2vw, 30px) 22px;
+      border-radius: 30px;
+      background: linear-gradient(165deg, rgba(11, 45, 57, .95) 0%, rgba(5, 27, 40, .97) 55%, rgba(6, 41, 37, .96) 100%);
+      border: 1px solid rgba(255, 220, 150, .3);
+      box-shadow:
+        0 34px 80px rgba(0, 0, 0, .55),
+        0 0 64px rgba(45, 226, 196, .1),
+        inset 0 1px 0 rgba(255, 255, 255, .16),
+        inset 0 0 0 1px rgba(255, 255, 255, .025);
+      text-align: center;
+    }
+    .final-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(70% 38% at 50% 0%, rgba(45, 226, 196, .18) 0%, transparent 72%),
+        radial-gradient(52% 32% at 100% 100%, rgba(255, 211, 110, .12) 0%, transparent 72%);
+    }
+    .final-screen.is-active .final-card {
+      animation: cardRise .85s var(--ease-out) both .1s;
+    }
+    @keyframes cardRise {
+      0% { opacity: 0; transform: translateY(30px) scale(.955); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .reveal { opacity: 0; }
+    .final-screen.is-active .reveal {
+      animation: revealUp .65s var(--ease-out) both;
+    }
+    .reveal-1 { animation-delay: .22s !important; }
+    .reveal-2 { animation-delay: .3s !important; }
+    .reveal-3 { animation-delay: .38s !important; }
+    .reveal-4 { animation-delay: .46s !important; }
+    .reveal-5 { animation-delay: .56s !important; }
+    @keyframes revealUp {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .final-screen.is-active .restart-btn { animation: fadeIn .5s ease both .72s; }
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    .final-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-shadow: 0 0 14px rgba(255, 211, 110, .28);
+    }
+    .final-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 13px auto 12px;
+      color: rgba(123, 245, 216, .7);
+    }
+    .final-divider::before,
+    .final-divider::after {
+      content: "";
+      width: 46px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(123, 245, 216, .5));
+    }
+    .final-divider::after { transform: scaleX(-1); }
+    .final-divider .svg-icon { width: 17px; height: 17px; color: var(--mint); }
+
+    .final-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 8.2vw, 2.55rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -.015em;
+      color: #f4fffb;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+    .final-title .grad {
+      display: inline-block;
+      background: linear-gradient(100deg, #fff3c2 0%, #ffd36e 45%, #ffb86b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 18px rgba(255, 196, 90, .25));
+      padding-bottom: .06em;
+    }
+
+    .greeting {
+      margin: 18px 0 0;
+      text-align: left;
+      color: #d5eae7;
+      font-size: clamp(.875rem, 3.75vw, .96rem);
+      line-height: 1.68;
+    }
+    .greeting p { margin: 0 0 11px; }
+    .greeting p:last-child { margin-bottom: 0; }
+    .greeting .greeting-lead {
+      margin-bottom: 12px;
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 4.3vw, 1.12rem);
+      font-weight: 700;
+      line-height: 1.4;
+      color: #ffffff;
+    }
+    .greeting .greeting-sign {
+      margin-top: 15px;
+      margin-bottom: 0;
+      font-weight: 600;
+      color: #ffe2a0;
+    }
+
+    .final-settings {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(123, 245, 216, .2);
+    }
+    .final-settings-title {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: rgba(188, 226, 222, .62);
+    }
+    .settings-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+    }
+    .setting-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 100%;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .055);
+      border: 1px solid rgba(255, 255, 255, .085);
+      font-size: clamp(.67rem, 2.9vw, .75rem);
+      line-height: 1.3;
+      color: #a9c8c8;
+    }
+    .setting-chip strong {
+      font-weight: 600;
+      color: #f2fffb;
+    }
+    .setting-chip.is-on {
+      background: rgba(45, 226, 196, .1);
+      border-color: rgba(123, 245, 216, .28);
+      color: #a9efdf;
+    }
+    .setting-chip.is-on strong { color: #e8fff9; }
+    .setting-chip.is-sweet.is-on {
+      background: rgba(255, 190, 120, .12);
+      border-color: rgba(255, 214, 140, .34);
+      color: #ffe0a6;
+    }
+
+    .restart-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      max-width: 290px;
+      min-height: 52px;
+      margin: 20px auto 0;
+      padding: 13px 20px;
+      border-radius: 17px;
+      border: 1px solid rgba(123, 245, 216, .3);
+      background: rgba(255, 255, 255, .055);
+      color: #e2fff8;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: .015em;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09);
+      transition: background .25s ease, border-color .25s ease, transform .16s ease;
+    }
+    .restart-btn .svg-icon {
+      width: 17px;
+      height: 17px;
+      color: var(--mint);
+      transition: transform .45s var(--ease-out);
+    }
+    @media (hover: hover) {
+      .restart-btn:hover { background: rgba(45, 226, 196, .12); border-color: rgba(123, 245, 216, .5); }
+      .restart-btn:hover .svg-icon { transform: rotate(-180deg); }
+    }
+    .restart-btn:active { transform: scale(.975); }
+
+    .final-foot {
+      margin: 18px 0 0;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(180, 216, 216, .5);
+    }
+
+    /* ============ 7. ВСПЛЫВАЮЩАЯ ПОДСКАЗКА ============ */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: max-content;
+      max-width: calc(100% - 28px);
+      padding: 12px 16px;
+      border-radius: 17px;
+      background: rgba(6, 25, 34, .97);
+      border: 1px solid rgba(255, 211, 110, .45);
+      color: #fff5dd;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
+      text-align: left;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .55), 0 0 28px rgba(255, 200, 100, .12), inset 0 1px 0 rgba(255, 255, 255, .08);
+      opacity: 0;
+      transform: translate(-50%, 20px) scale(.96);
+      pointer-events: none;
+      transition: opacity .28s ease, transform .38s var(--ease-spring);
+    }
+    .toast.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+    .toast-emoji {
+      flex: 0 0 auto;
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    /* ============ 8. АДАПТИВ И ДОСТУПНОСТЬ ============ */
+    @media (min-width: 420px) {
+      .hero { padding-bottom: 26px; }
+      .remote-bar { padding-bottom: 13px; }
+      .controls { gap: 12px; padding-top: 14px; }
+      .card-hit { padding: 15px 15px; min-height: 78px; }
+      .slider-card { padding: 16px 15px 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .aurora::before, .aurora::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- SVG-СПРАЙТ (иконки без внешних картинок) -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-remote" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="7" y="2.5" width="10" height="19" rx="4"/>
+        <circle cx="12" cy="7.2" r="1.15" fill="currentColor" stroke="none"/>
+        <path d="M9.6 11.4h4.8M9.6 14.4h4.8M9.6 17.4h2.8"/>
+      </g>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20.2S4.8 15.8 4.8 10.6A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7.2 2.6c0 5.2-7.2 9.6-7.2 9.6Z"/>
+      </g>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 5.2 5.8v5.1c0 4.3 2.8 7.4 6.8 8.9 4-1.5 6.8-4.6 6.8-8.9V5.8L12 3Z"/>
+        <path d="m9.2 11.8 2 2 3.8-3.8"/>
+      </g>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.2 14.2A8.4 8.4 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4Z"/>
+        <path d="M18.4 2.8v2.4M17.2 4h2.4"/>
+      </g>
+    </symbol>
+    <symbol id="icon-candy" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4.3"/>
+        <path d="M8.1 10 3.5 7.2v9.6L8.1 14M15.9 10l4.6-2.8v9.6L15.9 14"/>
+        <path d="M10.3 10.6c.7-.5 1.6-.6 2.3-.2" opacity=".65"/>
+      </g>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12.6 4.5 4.5L19 7.4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="5" y="10.5" width="14" height="10" rx="3"/>
+        <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>
+        <circle cx="12" cy="15.5" r="1.1" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="icon-star4" viewBox="0 0 24 24">
+      <path d="M12 2.2c.65 5.3 2.9 7.65 8.3 8.4-5.4.75-7.65 3.1-8.3 8.4-.65-5.3-2.9-7.65-8.3-8.4 5.4-.75 7.65-3.1 8.3-8.4Z" fill="currentColor" stroke="none"/>
+      <path d="M19 17.2c.2 1.5.85 2.15 2.4 2.4-1.55.25-2.2.9-2.4 2.4-.2-1.5-.85-2.15-2.4-2.4 1.55-.25 2.2-.9 2.4-2.4Z" fill="currentColor" stroke="none" opacity=".75"/>
+    </symbol>
+    <symbol id="icon-snowflake" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <g>
+          <path d="M12 2.3v19.4"/>
+          <path d="M12 5.3 9.4 2.7M12 5.3l2.6-2.6M12 9.2 9.8 7M12 9.2 14.2 7M12 18.7l-2.2 2.3M12 18.7l2.2 2.3M12 14.8 9.8 17M12 14.8l2.2 2.2"/>
+        </g>
+        <g transform="rotate(60 12 12)">
+          <path d="M12 2.3v19.4"/>
+          <path d="M12 5.3 9.4 2.7M12 5.3l2.6-2.6M12 9.2 9.8 7M12 9.2 14.2 7M12 18.7l-2.2 2.3M12 18.7l2.2 2.3M12 14.8 9.8 17M12 14.8l2.2 2.2"/>
+        </g>
+        <g transform="rotate(120 12 12)">
+          <path d="M12 2.3v19.4"/>
+          <path d="M12 5.3 9.4 2.7M12 5.3l2.6-2.6M12 9.2 9.8 7M12 9.2 14.2 7M12 18.7l-2.2 2.3M12 18.7l2.2 2.3M12 14.8 9.8 17M12 14.8l2.2 2.2"/>
+        </g>
+      </g>
+    </symbol>
+    <symbol id="icon-restart" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4 9.2"/>
+        <path d="M4 4.5v4.7h4.7"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="aurora" aria-hidden="true"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <!-- ОСНОВНОЙ ЭКРАН -->
+  <main class="app" id="app">
+    <header class="hero">
+      <div class="hero-badge">
+        <span class="badge-dot" aria-hidden="true"></span>
+        New Year Edition · 2027
+      </div>
+      <h1 class="hero-title" id="heroTitle" tabindex="-1">
+        <span class="title-line">Пульт управления</span>
+        <span class="year-wrap">
+          <svg class="svg-icon year-spark spark-1" aria-hidden="true"><use href="#icon-star4"></use></svg>
+          <span class="title-year">2027</span>
+          <svg class="svg-icon year-spark spark-2" aria-hidden="true"><use href="#icon-star4"></use></svg>
+          <svg class="svg-icon year-spark spark-3" aria-hidden="true"><use href="#icon-star4"></use></svg>
+        </span>
+        <span class="title-yearword">Годом</span>
+      </h1>
+      <p class="subtitle">Специальная версия для <strong>самой лучшей мамы</strong>. Настрой свой идеальный год перед запуском:</p>
+    </header>
+
+    <section class="remote" aria-label="Панель настроек 2027 года">
+      <div class="remote-bar">
+        <span class="remote-brand">
+          <svg class="svg-icon" aria-hidden="true"><use href="#icon-remote"></use></svg>
+          Пульт 2027
+        </span>
+        <span class="remote-status">
+          <span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          Online
+        </span>
+      </div>
+
+      <div class="controls">
+        <!-- 1. Счастье и удача -->
+        <div class="control-card slider-card" id="happinessCard" data-level="great">
+          <div class="slider-top">
+            <span class="card-icon" aria-hidden="true">
+              <svg class="svg-icon"><use href="#icon-heart"></use></svg>
+            </span>
+            <div class="card-copy">
+              <label class="card-label" id="happinessLabel" for="happiness">Уровень счастья и удачи</label>
+              <span class="card-sub" id="happinessCaption">Отлично</span>
+            </div>
+            <output class="value-badge" id="happinessValue" for="happiness">550%</output>
+          </div>
+          <div class="slider-wrap">
+            <input class="range-input" id="happiness" type="range" min="100" max="1000" step="25" value="550"
+                   aria-labelledby="happinessLabel" aria-valuetext="550 процентов — Отлично">
+            <div class="range-scale" aria-hidden="true"><span>100%</span><span>1000%</span></div>
+          </div>
+        </div>
+
+        <!-- 2. Нервы и спокойствие -->
+        <div class="control-card" id="nervesCard">
+          <button class="card-hit" id="nervesToggle" type="button" role="switch" aria-checked="false"
+                  aria-labelledby="nervesLabel" aria-describedby="nervesStatus">
+            <span class="card-icon icon-sky" aria-hidden="true">
+              <svg class="svg-icon"><use href="#icon-shield"></use></svg>
+            </span>
+            <span class="card-copy">
+              <span class="card-label" id="nervesLabel">Нервы и спокойствие</span>
+              <span class="card-sub" id="nervesStatus">Обычные</span>
+            </span>
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+          </button>
+        </div>
+
+        <!-- 3. Отмена уборки и готовки -->
+        <div class="control-card" id="cleaningCard">
+          <button class="card-hit" id="cleaningToggle" type="button" role="checkbox" aria-checked="false"
+                  aria-labelledby="cleaningLabel" aria-describedby="cleaningStatus">
+            <span class="card-icon icon-green" aria-hidden="true">
+              <svg class="svg-icon"><use href="#icon-moon"></use></svg>
+            </span>
+            <span class="card-copy">
+              <span class="card-label" id="cleaningLabel">Отменить уборку и готовку 1 января</span>
+              <span class="card-sub" id="cleaningStatus">Ещё в списке дел</span>
+            </span>
+            <span class="checkbox-box" aria-hidden="true">
+              <svg class="svg-icon"><use href="#icon-check"></use></svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- 4. Режим без сахара (сопротивляется 2 клика, на 3-й — сахар разрешён) -->
+        <div class="control-card diet-card" id="dietCard" data-attempt="0">
+          <button class="card-hit diet-hit" id="dietBtn" type="button" role="switch" aria-checked="false"
+                  aria-labelledby="dietLabel" aria-describedby="dietStatus">
+            <span class="card-icon icon-pink" aria-hidden="true">
+              <svg class="svg-icon"><use href="#icon-candy"></use></svg>
+            </span>
+            <span class="card-copy">
+              <span class="card-label" id="dietLabel">Режим без сахара и сладкого</span>
+              <span class="card-sub" id="dietStatus">Пока выключен</span>
+            </span>
+            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
+            <svg class="diet-crack" viewBox="0 0 260 84" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path class="crack-shadow" d="M252 24 L238 34 L244 45 L222 48 L214 62 L196 52 L180 64 L162 54 L142 66 L122 56 L102 66 L82 55 L62 64 L42 54 L24 62 L6 54"/>
+              <path class="crack-shadow" d="M238 34 L224 28 L216 14 M214 62 L218 76 M180 64 L172 77 M142 66 L148 79 M102 66 L96 78 M62 64 L58 78 M244 45 L253 48"/>
+              <path class="crack-line" d="M252 24 L238 34 L244 45 L222 48 L214 62 L196 52 L180 64 L162 54 L142 66 L122 56 L102 66 L82 55 L62 64 L42 54 L24 62 L6 54"/>
+              <path class="crack-line" d="M238 34 L224 28 L216 14 M214 62 L218 76 M180 64 L172 77 M142 66 L148 79 M102 66 L96 78 M62 64 L58 78 M244 45 L253 48"/>
+            </svg>
+          </button>
+          <span class="break-flash" aria-hidden="true">💥</span>
+          <div class="diet-banner" id="dietBanner" role="status" aria-live="polite" hidden>
+            <span class="banner-emoji" aria-hidden="true">🍰</span>
+            <p><strong>Ошибка 404:</strong> В новогоднюю ночь сахар и калории официально обнуляются!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- НОВОГОДНИЙ КВЕСТ: 4 испытания, обязательные для запуска -->
+    <section class="quest-panel" id="questPanel" aria-labelledby="questHeading">
+      <div class="quest-head">
+        <div class="quest-head-row">
+          <div>
+            <p class="quest-kicker">
+              <svg class="svg-icon" aria-hidden="true"><use href="#icon-star4"></use></svg>
+              Новогодний квест
+            </p>
+            <h2 class="quest-title" id="questHeading">Испытания перед стартом</h2>
+          </div>
+          <div class="quest-counter" aria-label="Пройдено испытаний">
+            <strong id="questCount">0</strong><span>/ 4</span>
+          </div>
+        </div>
+        <p class="quest-intro" id="questIntro">Четыре весёлых испытания, чтобы как следует разогреть праздничное настроение. Пройди их все — и кнопка запуска оживёт!</p>
+        <div class="quest-segments" aria-hidden="true">
+          <span class="quest-seg is-current" data-seg="1"></span>
+          <span class="quest-seg" data-seg="2"></span>
+          <span class="quest-seg" data-seg="3"></span>
+          <span class="quest-seg" data-seg="4"></span>
+        </div>
+        <div class="quest-skip-zone">
+          <button class="quest-skip-btn" id="questSkipBtn" type="button">Пропустить квест →</button>
+          <span class="sr-only" id="questSkipStatus" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="quest-list">
+        <!-- Испытание 1: убегающая кнопка -->
+        <article class="quest-card is-active" id="questCard1" data-quest="1" aria-labelledby="questName1">
+          <div class="quest-card-head">
+            <span class="quest-num" aria-hidden="true">1</span>
+            <div class="quest-head-copy">
+              <h3 class="quest-name" id="questName1" tabindex="-1">Поймай удачу за хвост</h3>
+              <span class="quest-state" id="questState1">Убегающая кнопка</span>
+            </div>
+            <span class="quest-mark" aria-hidden="true">
+              <svg class="svg-icon mark-lock"><use href="#icon-lock"></use></svg>
+              <svg class="svg-icon mark-check"><use href="#icon-check"></use></svg>
+            </span>
+          </div>
+          <div class="quest-body" id="questBody1">
+            <p class="quest-desc">Кнопка удачи — та ещё скромница: только протянешь палец, а она уже убежала. Не сдавайся, долго она не выдержит!</p>
+            <div class="chase-arena" id="chaseArena">
+              <span class="arena-spark as-1" aria-hidden="true">✦</span>
+              <span class="arena-spark as-2" aria-hidden="true">✦</span>
+              <span class="arena-spark as-3" aria-hidden="true">✦</span>
+              <span class="arena-word" aria-hidden="true">удача где-то здесь</span>
+              <button class="chase-btn" id="chaseBtn" type="button">
+                <span class="chase-emoji" id="chaseEmoji" aria-hidden="true">🍀</span>
+                <span id="chaseBtnLabel">Поймать удачу</span>
+              </button>
+            </div>
+            <p class="quest-status" id="chaseStatus" role="status" aria-live="polite">Попробуй поймать её — посмотрим, кто быстрее!</p>
+            <div class="quest-done-panel" id="questDone1" hidden>
+              <div class="done-icon" aria-hidden="true">🍀</div>
+              <p class="done-title">Удача поймана!</p>
+              <p class="done-text">+100500 к везению в 2027 году. Теперь она точно от тебя не убежит.</p>
+              <button class="btn-next" type="button" data-quest-next="2">Дальше: мандариновая охота <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Испытание 2: мандариновая охота -->
+        <article class="quest-card is-locked" id="questCard2" data-quest="2" aria-labelledby="questName2">
+          <div class="quest-card-head">
+            <span class="quest-num" aria-hidden="true">2</span>
+            <div class="quest-head-copy">
+              <h3 class="quest-name" id="questName2" tabindex="-1">Мандариновая охота</h3>
+              <span class="quest-state" id="questState2">Ждёт своей очереди</span>
+            </div>
+            <span class="quest-mark" aria-hidden="true">
+              <svg class="svg-icon mark-lock"><use href="#icon-lock"></use></svg>
+              <svg class="svg-icon mark-check"><use href="#icon-check"></use></svg>
+            </span>
+          </div>
+          <div class="quest-body" id="questBody2" hidden>
+            <p class="quest-desc">В коробке с игрушками спрятались 7 мандаринов. Найди их все! Осторожно: шарики, шишки и подарки тоже очень хотят, чтобы их нажали.</p>
+            <div class="mandarin-head">
+              <span class="mandarin-count" id="mandarinCount">Найдено: 0 из 7</span>
+              <span class="mandarin-note">Витамин C гарантирован</span>
+            </div>
+            <div class="mandarin-grid" id="mandarinGrid" role="group" aria-label="Коробка с игрушками: найди 7 мандаринов"></div>
+            <p class="quest-status" id="mandarinStatus" role="status" aria-live="polite">Нажми на любую ячейку — что там спряталось?</p>
+            <div class="quest-done-panel" id="questDone2" hidden>
+              <div class="done-icon" aria-hidden="true">🍊</div>
+              <p class="done-title">Мандарины найдены!</p>
+              <p class="done-text">Семь штук — ровно столько, сколько нужно для отличного настроения. Витамин C зачислен на весь год вперёд!</p>
+              <button class="btn-next" type="button" data-quest-next="3">Дальше: три шара с предсказаниями <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Испытание 3: три шара с предсказаниями -->
+        <article class="quest-card is-locked" id="questCard3" data-quest="3" aria-labelledby="questName3">
+          <div class="quest-card-head">
+            <span class="quest-num" aria-hidden="true">3</span>
+            <div class="quest-head-copy">
+              <h3 class="quest-name" id="questName3" tabindex="-1">Три шара с предсказаниями</h3>
+              <span class="quest-state" id="questState3">Ждёт своей очереди</span>
+            </div>
+            <span class="quest-mark" aria-hidden="true">
+              <svg class="svg-icon mark-lock"><use href="#icon-lock"></use></svg>
+              <svg class="svg-icon mark-check"><use href="#icon-check"></use></svg>
+            </span>
+          </div>
+          <div class="quest-body" id="questBody3" hidden>
+            <p class="quest-desc">Загадай самое заветное желание и открой все три волшебных шара. Каждый шепнёт что-то хорошее про 2027 год.</p>
+            <div class="wish-balls" id="wishBalls">
+              <button class="wish-ball ball-gold" type="button" data-wish="0" aria-label="Открыть шар с предсказанием №1">
+                <span class="ball-orb" aria-hidden="true"><span class="ball-glyph">1</span></span>
+                <span class="ball-label">Шар №1</span>
+              </button>
+              <button class="wish-ball ball-rose" type="button" data-wish="1" aria-label="Открыть шар с предсказанием №2">
+                <span class="ball-orb" aria-hidden="true"><span class="ball-glyph">2</span></span>
+                <span class="ball-label">Шар №2</span>
+              </button>
+              <button class="wish-ball ball-mint" type="button" data-wish="2" aria-label="Открыть шар с предсказанием №3">
+                <span class="ball-orb" aria-hidden="true"><span class="ball-glyph">3</span></span>
+                <span class="ball-label">Шар №3</span>
+              </button>
+            </div>
+            <div class="wish-reveal" id="wishReveal" role="status" aria-live="polite">
+              <span class="wish-quote" aria-hidden="true">“</span>
+              <p id="wishText">Нажми на любой шар — он уже знает что-то интересное ✨</p>
+            </div>
+            <p class="wish-progress" id="wishProgress">Открыто шаров: 0 из 3</p>
+            <div class="quest-done-panel" id="questDone3" hidden>
+              <div class="done-icon" aria-hidden="true">✨</div>
+              <p class="done-title">Предсказания получены!</p>
+              <p class="done-text">Пусть всё, что ты сейчас прочитала, обязательно сбудется. А что не сбудется — то просто не нужно 😉</p>
+              <button class="btn-next" type="button" data-quest-next="4">Дальше: новогодний блиц <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Испытание 4: новогодний блиц -->
+        <article class="quest-card is-locked" id="questCard4" data-quest="4" aria-labelledby="questName4">
+          <div class="quest-card-head">
+            <span class="quest-num" aria-hidden="true">4</span>
+            <div class="quest-head-copy">
+              <h3 class="quest-name" id="questName4" tabindex="-1">Новогодний блиц</h3>
+              <span class="quest-state" id="questState4">Ждёт своей очереди</span>
+            </div>
+            <span class="quest-mark" aria-hidden="true">
+              <svg class="svg-icon mark-lock"><use href="#icon-lock"></use></svg>
+              <svg class="svg-icon mark-check"><use href="#icon-check"></use></svg>
+            </span>
+          </div>
+          <div class="quest-body" id="questBody4" hidden>
+            <p class="quest-desc">Последний рывок! Ответь на четыре вопроса — и звание главного волшебника 2027 года твоё. (Спойлер: правильный ответ тут вообще любой.)</p>
+            <div class="quiz-card">
+              <div class="quiz-top">
+                <span id="quizCounter">Вопрос 1 из 4</span>
+                <span class="quiz-dots" id="quizDots" aria-hidden="true"></span>
+              </div>
+              <h4 class="quiz-question" id="quizQuestion" tabindex="-1">Загрузка вопроса…</h4>
+              <div class="quiz-options" id="quizOptions"></div>
+              <div class="quiz-reaction" id="quizReaction" role="status" aria-live="polite" hidden></div>
+              <button class="quiz-next-btn" id="quizNextBtn" type="button" hidden>Следующий вопрос <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="quest-done-panel" id="questDone4" hidden>
+              <div class="done-icon" aria-hidden="true">🏆</div>
+              <p class="done-title">Блиц пройден!</p>
+              <span class="done-medal">🏆 Главный волшебник 2027 года</span>
+              <p class="done-text">Все испытания позади. Пульт заряжен, желание загадано, а праздничное настроение — на максимуме. Осталось нажать самую главную кнопку!</p>
+              <button class="btn-next btn-launch-next" type="button" data-quest-next="launch">К запуску 2027 года <span aria-hidden="true">🚀</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ГОТОВНОСТЬ И ЗАПУСК -->
+    <section class="launch-panel" aria-label="Запуск 2027 года">
+      <div class="launch-zone" id="launchZone">
+        <div class="readiness" id="readiness">
+          <div class="readiness-head">
+            <span>Готовность пульта</span>
+            <span class="readiness-count" id="readinessCount">0 / 4</span>
+          </div>
+          <div class="readiness-bar" aria-hidden="true"><span class="readiness-fill" id="readinessFill"></span></div>
+          <p class="readiness-hint" id="readinessHint">Настрой все 4 параметра года</p>
+        </div>
+        <div class="launch-wrap" id="launchWrap">
+          <button class="launch-btn" id="launchBtn" type="button" aria-describedby="readinessHint">
+            <span class="launch-label">ЗАПУСТИТЬ 2027 ГОД</span>
+            <span class="launch-rocket" aria-hidden="true">🚀</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">С любовью и заботой · специально для мамы <span class="heart" aria-hidden="true">❤</span></footer>
+  </main>
+  <!-- ФИНАЛЬНАЯ ОТКРЫТКА -->
+  <section class="final-screen" id="finalScreen" aria-hidden="true" aria-labelledby="finalTitle">
+    <div class="final-inner">
+      <div class="final-card-wrap">
+        <div class="final-badge" aria-hidden="true">
+          <svg class="svg-icon"><use href="#icon-snowflake"></use></svg>
+        </div>
+
+        <article class="final-card">
+          <p class="final-kicker reveal reveal-1">Пульт запущен · 2027</p>
+          <div class="final-divider reveal reveal-2" aria-hidden="true">
+            <svg class="svg-icon"><use href="#icon-snowflake"></use></svg>
+          </div>
+          <h2 class="final-title reveal reveal-3" id="finalTitle">Мамочка,<br><span class="grad">с Новым годом!</span></h2>
+
+          <!-- ЗДЕСЬ МОЖНО ИЗМЕНИТЬ ТЕКСТ ПОЗДРАВЛЕНИЯ -->
+          <div class="greeting reveal reveal-4" id="greetingText">
+            <p class="greeting-lead">Мамочка, с Новым 2027 годом! ❤️</p>
+            <p>Пусть этот год будет таким же тёплым и светлым, как твоя забота. Пусть каждый день приносит маленькие радости и большие поводы для улыбки, а здоровье и силы только прибавляются.</p>
+            <p>Спасибо, что ты всегда рядом, умеешь согреть одним словом и делаешь дом самым уютным местом на свете. Пусть все тревоги останутся в прошлом, а мечты обязательно сбудутся!</p>
+            <p>Я тебя очень люблю и горжусь тобой. С праздником, родная!</p>
+            <p class="greeting-sign">Крепко обнимаю, люблю ❤️<br>Твой сын Миша</p>
+          </div>
+          <!-- /ЗДЕСЬ МОЖНО ИЗМЕНИТЬ ТЕКСТ ПОЗДРАВЛЕНИЯ -->
+
+          <div class="final-settings reveal reveal-5" aria-label="Твои настройки на 2027 год">
+            <p class="final-settings-title">Твоя конфигурация года</p>
+            <div class="settings-chips">
+              <span class="setting-chip is-on" id="chipHappiness">✨ Счастье <strong id="summaryHappiness">550%</strong></span>
+              <span class="setting-chip" id="chipNerves">🛡️ Нервы <strong id="summaryNerves">Обычные</strong></span>
+              <span class="setting-chip" id="chipCleaning">🛋️ 1 января <strong id="summaryCleaning">Без изменений</strong></span>
+              <span class="setting-chip is-sweet" id="chipSugar">🍬 Сахар <strong id="summarySugar">Под запретом</strong></span>
+              <span class="setting-chip is-on is-trophy" id="chipQuest">🏆 Квест <strong id="summaryQuest">Пройден</strong></span>
+            </div>
+          </div>
+
+          <button class="restart-btn" id="restartBtn" type="button">
+            <svg class="svg-icon" aria-hidden="true"><use href="#icon-restart"></use></svg>
+            Настроить заново
+          </button>
+        </article>
+      </div>
+
+      <p class="final-foot">2027 · год исполнения желаний</p>
+    </div>
+  </section>
+
+  <!-- ВСПЛЫВАЮЩАЯ ПОДСКАЗКА -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-emoji" aria-hidden="true">💡</span>
+    <span id="toastText"></span>
+  </div>
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = (id) => document.getElementById(id);
+      const reduceMotion = window.matchMedia
+        ? window.matchMedia('(prefers-reduced-motion: reduce)')
+        : { matches: false, addEventListener: null, addListener: null };
+
+      /* ============ ТАКТИЛЬНАЯ ОТДАЧА ============ */
+      function haptic() {
+        if (navigator.vibrate) navigator.vibrate(40);
+      }
+
+      /* ============ ЭЛЕМЕНТЫ ============ */
+      const app = $('app');
+      const heroTitle = $('heroTitle');
+
+      const happinessCard = $('happinessCard');
+      const happiness = $('happiness');
+      const happinessValue = $('happinessValue');
+      const happinessCaption = $('happinessCaption');
+
+      const nervesCard = $('nervesCard');
+      const nervesToggle = $('nervesToggle');
+      const nervesStatus = $('nervesStatus');
+
+      const cleaningCard = $('cleaningCard');
+      const cleaningToggle = $('cleaningToggle');
+      const cleaningStatus = $('cleaningStatus');
+
+      const dietCard = $('dietCard');
+      const dietBtn = $('dietBtn');
+      const dietStatus = $('dietStatus');
+      const dietBanner = $('dietBanner');
+
+      const readiness = $('readiness');
+      const readinessCount = $('readinessCount');
+      const readinessFill = $('readinessFill');
+      const readinessHint = $('readinessHint');
+      const launchWrap = $('launchWrap');
+      const launchBtn = $('launchBtn');
+
+      const finalScreen = $('finalScreen');
+      const finalTitle = $('finalTitle');
+      const restartBtn = $('restartBtn');
+      const toast = $('toast');
+      const toastText = $('toastText');
+
+      // Квест
+      const questPanel = $('questPanel');
+      const questIntro = $('questIntro');
+      const questCount = $('questCount');
+      const questCounter = document.querySelector('.quest-counter');
+      const questSegs = Array.from(document.querySelectorAll('.quest-seg'));
+      const questSkipBtn = $('questSkipBtn');
+      const questSkipStatus = $('questSkipStatus');
+      const questEls = {};
+      for (let i = 1; i <= 4; i += 1) {
+        questEls[i] = {
+          card: $('questCard' + i),
+          body: $('questBody' + i),
+          name: $('questName' + i),
+          state: $('questState' + i),
+          done: $('questDone' + i)
+        };
+      }
+
+      const chaseArena = $('chaseArena');
+      const chaseBtn = $('chaseBtn');
+      const chaseEmoji = $('chaseEmoji');
+      const chaseBtnLabel = $('chaseBtnLabel');
+      const chaseStatus = $('chaseStatus');
+
+      const mandarinGrid = $('mandarinGrid');
+      const mandarinCount = $('mandarinCount');
+      const mandarinStatus = $('mandarinStatus');
+
+      const wishBalls = $('wishBalls');
+      const wishReveal = $('wishReveal');
+      const wishText = $('wishText');
+      const wishProgress = $('wishProgress');
+
+      const quizCounter = $('quizCounter');
+      const quizDots = $('quizDots');
+      const quizQuestion = $('quizQuestion');
+      const quizOptions = $('quizOptions');
+      const quizReaction = $('quizReaction');
+      const quizNextBtn = $('quizNextBtn');
+
+      const summaryHappiness = $('summaryHappiness');
+      const summaryNerves = $('summaryNerves');
+      const summaryCleaning = $('summaryCleaning');
+      const summarySugar = $('summarySugar');
+      const summaryQuest = $('summaryQuest');
+      const chipNerves = $('chipNerves');
+      const chipCleaning = $('chipCleaning');
+      const chipSugar = $('chipSugar');
+      const chipQuest = $('chipQuest');
+
+      /* ============ СОСТОЯНИЕ ============ */
+      const REQUIRED = 4;
+      const QUEST_TOTAL = 4;
+      const DEFAULT_HAPPINESS = 550;
+
+      const state = {
+        happiness: DEFAULT_HAPPINESS,
+        nerves: false,
+        cleaning: false,
+        sugarAllowed: false,
+        sugarBreaking: false,
+        dietAttempts: 0,
+        touched: { happiness: false, nerves: false, cleaning: false, sugar: false },
+        quests: { 1: false, 2: false, 3: false, 4: false },
+        activeQuest: 1,
+        launching: false,
+        finalOpen: false
+      };
+
+      let wasReady = false;
+      let toastTimer = null;
+      let resistTimer = null;
+      let breakTimer = null;
+      let launchTimer = null;
+      let confettiTimers = [];
+
+      /* ============ ВСПОМОГАТЕЛЬНЫЕ ============ */
+      function replayClass(el, className, duration) {
+        el.classList.remove(className);
+        void el.offsetWidth;
+        el.classList.add(className);
+        window.setTimeout(() => el.classList.remove(className), duration);
+      }
+
+      function countTouched() {
+        return Object.keys(state.touched).reduce((total, key) => total + (state.touched[key] ? 1 : 0), 0);
+      }
+
+      /* ============ 1. УРОВЕНЬ СЧАСТЬЯ И УДАЧИ ============ */
+      function levelFor(value) {
+        if (value <= 300) return { level: 'normal', caption: 'Нормально' };
+        if (value < 800) return { level: 'great', caption: 'Отлично' };
+        return { level: 'max', caption: 'МАКСИМУМ!' };
+      }
+
+      function renderHappiness(shouldMark) {
+        const value = Number(happiness.value);
+        state.happiness = value;
+
+        const fill = ((value - 100) / 900) * 100;
+        happinessCard.style.setProperty('--fill', fill.toFixed(2) + '%');
+
+        happinessValue.textContent = value + '%';
+
+        const info = levelFor(value);
+        const previousLevel = happinessCard.dataset.level;
+        happinessCaption.textContent = info.caption;
+        happinessCard.dataset.level = info.level;
+        happiness.setAttribute('aria-valuetext', value + ' процентов — ' + info.caption);
+
+        if (info.level === 'max' && previousLevel !== 'max') {
+          replayClass(happinessCard, 'max-pop', 500);
+          if (shouldMark) haptic();
+        }
+
+        if (shouldMark) markTouched('happiness');
+      }
+
+      happiness.addEventListener('input', () => renderHappiness(true));
+      happiness.addEventListener('change', () => {
+        haptic();
+        markTouched('happiness');
+      });
+
+      /* ============ 2. НЕРВЫ И СПОКОЙСТВИЕ ============ */
+      function toggleNerves() {
+        haptic();
+        state.nerves = !state.nerves;
+        nervesToggle.setAttribute('aria-checked', String(state.nerves));
+        nervesCard.classList.toggle('is-active', state.nerves);
+        nervesStatus.textContent = state.nerves ? 'Железные (непробиваемые)' : 'Обычные';
+        if (state.nerves) replayClass(nervesCard, 'pop', 470);
+        markTouched('nerves');
+      }
+      nervesToggle.addEventListener('click', toggleNerves);
+
+      /* ============ 3. ОТМЕНА УБОРКИ И ГОТОВКИ ============ */
+      function toggleCleaning() {
+        haptic();
+        state.cleaning = !state.cleaning;
+        cleaningToggle.setAttribute('aria-checked', String(state.cleaning));
+        cleaningCard.classList.toggle('is-active', state.cleaning);
+        cleaningStatus.textContent = state.cleaning
+          ? 'Активировано на уровне Вселенной'
+          : 'Ещё в списке дел';
+        if (state.cleaning) replayClass(cleaningCard, 'pop', 470);
+        markTouched('cleaning');
+      }
+      cleaningToggle.addEventListener('click', toggleCleaning);
+
+      /* ============ 4. РЕЖИМ БЕЗ САХАРА (СОПРОТИВЛЯЕТСЯ) ============ */
+      function clearResistClasses() {
+        dietCard.classList.remove('is-resisting', 'resist-one', 'resist-two');
+      }
+
+      function resist(kind) {
+        window.clearTimeout(resistTimer);
+        clearResistClasses();
+        void dietCard.offsetWidth;
+        dietCard.classList.add('is-resisting', 'resist-' + kind);
+        resistTimer = window.setTimeout(clearResistClasses, 800);
+      }
+
+      function getConfetti() {
+        return typeof window.confetti === 'function' ? window.confetti : null;
+      }
+
+      function unlockSugar() {
+        window.clearTimeout(resistTimer);
+        window.clearTimeout(breakTimer);
+        clearResistClasses();
+
+        state.sugarBreaking = true;
+        state.sugarAllowed = true;
+        window.clearTimeout(breakTimer);
+        dietCard.classList.remove('is-broken');
+        void dietCard.offsetWidth;
+        dietCard.classList.add('is-breaking');
+
+        // Сначала кнопка трясётся и трещит, и только потом «ломается» окончательно.
+        breakTimer = window.setTimeout(() => {
+          breakTimer = null;
+          state.sugarBreaking = false;
+          dietCard.classList.remove('is-breaking');
+          dietCard.dataset.attempt = '3';
+          dietBtn.setAttribute('aria-checked', 'true');
+          dietCard.classList.add('is-broken');
+          dietStatus.textContent = 'САХАР РАЗРЕШЁН';
+          dietBanner.hidden = false;
+          markTouched('sugar');
+
+          fireSugarConfetti(dietBtn);
+
+          window.setTimeout(() => {
+            if (typeof dietBanner.scrollIntoView === 'function') {
+              dietBanner.scrollIntoView({
+                behavior: reduceMotion.matches ? 'auto' : 'smooth',
+                block: 'nearest'
+              });
+            }
+          }, 140);
+        }, 420);
+      }
+
+      function handleDietClick() {
+        haptic();
+
+        if (state.sugarBreaking) return;
+
+        if (state.sugarAllowed) {
+          replayClass(dietCard, 'is-celebrating', 520);
+          return;
+        }
+
+        state.dietAttempts += 1;
+
+        if (state.dietAttempts === 1) {
+          dietCard.dataset.attempt = '1';
+          dietStatus.textContent = 'Ты уверена?';
+          resist('one');
+        } else if (state.dietAttempts === 2) {
+          dietCard.dataset.attempt = '2';
+          dietStatus.textContent = 'А как же тортик?';
+          resist('two');
+        } else {
+          unlockSugar();
+        }
+      }
+      dietBtn.addEventListener('click', handleDietClick);
+
+      /* ============ ГОТОВНОСТЬ ПУЛЬТА ============ */
+      function markTouched(key) {
+        if (state.touched[key]) return;
+        state.touched[key] = true;
+        updateReadiness();
+      }
+
+      function plural(count, forms) {
+        const n10 = count % 10;
+        const n100 = count % 100;
+        if (n10 === 1 && n100 !== 11) return forms[0];
+        if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return forms[1];
+        return forms[2];
+      }
+
+      function questsDoneCount() {
+        return [1, 2, 3, 4].reduce((total, id) => total + (state.quests[id] ? 1 : 0), 0);
+      }
+
+      function updateReadiness() {
+        const settingsCount = Math.min(countTouched(), REQUIRED);
+        const settingsDone = settingsCount >= REQUIRED;
+        const questsDone = questsDoneCount();
+        const questsAll = questsDone >= QUEST_TOTAL;
+        const ready = settingsDone && questsAll;
+
+        readinessCount.textContent = settingsCount + ' / ' + REQUIRED;
+        readinessFill.style.width = Math.min(100, (settingsCount / REQUIRED) * 100) + '%';
+        readiness.classList.toggle('is-settings-done', settingsDone);
+        readiness.classList.toggle('is-ready', ready);
+        launchWrap.classList.toggle('is-ready', ready);
+
+        if (ready) {
+          readinessHint.textContent = 'Всё готово! Нажимай «Запустить» 🚀';
+        } else if (settingsDone) {
+          readinessHint.textContent = 'Настройки готовы! Осталось пройти квест ↑';
+        } else if (settingsCount === 0) {
+          readinessHint.textContent = 'Настрой все 4 параметра года';
+        } else {
+          const left = REQUIRED - settingsCount;
+          readinessHint.textContent = 'Осталось настроить ещё ' + left + ' ' + plural(left, ['параметр', 'параметра', 'параметров']);
+        }
+
+        wasReady = ready;
+      }
+
+      /* ============ ПОДСКАЗКА ============ */
+      function showToast(message) {
+        window.clearTimeout(toastTimer);
+        toast.classList.remove('is-visible');
+        toastText.textContent = '';
+        void toast.offsetWidth;
+        toastText.textContent = message;
+        toast.classList.add('is-visible');
+        toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 3000);
+      }
+
+      /* ============ КОНФЕТТИ ============ */
+      function fireSugarConfetti(anchor) {
+        const confetti = getConfetti();
+        if (!confetti) return;
+
+        const rect = anchor.getBoundingClientRect();
+        const origin = {
+          x: Math.min(0.92, Math.max(0.08, (rect.left + rect.width / 2) / window.innerWidth)),
+          y: Math.min(0.9, Math.max(0.1, (rect.top + rect.height * 0.35) / window.innerHeight))
+        };
+
+        confetti({
+          particleCount: 46,
+          spread: 70,
+          startVelocity: 32,
+          origin: origin,
+          scalar: 0.82,
+          ticks: 150,
+          gravity: 1.05,
+          zIndex: 300,
+          disableForReducedMotion: true,
+          colors: ['#ffd36e', '#ff9bb9', '#ff7aa2', '#fff3d9', '#ffffff', '#2de2c4'],
+          shapes: ['circle', 'square', 'star']
+        });
+      }
+
+      function stopConfetti() {
+        confettiTimers.forEach((id) => {
+          window.clearTimeout(id);
+          window.clearInterval(id);
+        });
+        confettiTimers = [];
+
+        const confetti = getConfetti();
+        if (confetti && typeof confetti.reset === 'function') confetti.reset();
+      }
+
+      function scheduleConfetti(callback, delay) {
+        const id = window.setTimeout(callback, delay);
+        confettiTimers.push(id);
+        return id;
+      }
+
+      function fireGrandConfetti() {
+        const confetti = getConfetti();
+        if (!confetti) return;
+
+        stopConfetti();
+
+        const colors = ['#2de2c4', '#7bf5d8', '#ffd36e', '#ffb347', '#ff8fab', '#ffffff', '#67c7ff'];
+        const base = {
+          colors: colors,
+          zIndex: 300,
+          disableForReducedMotion: true,
+          shapes: ['square', 'circle', 'star']
+        };
+
+        // Первый мощный залп из центра
+        confetti(Object.assign({}, base, {
+          particleCount: 130,
+          spread: 82,
+          startVelocity: 52,
+          origin: { x: 0.5, y: 0.64 },
+          scalar: 1.05,
+          ticks: 220,
+          gravity: 0.95
+        }));
+
+        // Боковые пушки
+        scheduleConfetti(() => {
+          confetti(Object.assign({}, base, {
+            particleCount: 75, angle: 58, spread: 62,
+            origin: { x: 0.01, y: 0.74 }, startVelocity: 58, scalar: 1
+          }));
+          confetti(Object.assign({}, base, {
+            particleCount: 75, angle: 122, spread: 62,
+            origin: { x: 0.99, y: 0.74 }, startVelocity: 58, scalar: 1
+          }));
+        }, 170);
+
+        // Второй залп, когда открытка уже появилась
+        scheduleConfetti(() => {
+          confetti(Object.assign({}, base, {
+            particleCount: 70, spread: 110, startVelocity: 42,
+            origin: { x: 0.5, y: 0.42 }, scalar: 0.92, ticks: 200
+          }));
+        }, 560);
+
+        // Нижние пушки
+        scheduleConfetti(() => {
+          confetti(Object.assign({}, base, {
+            particleCount: 55, angle: 68, spread: 70,
+            origin: { x: 0, y: 0.92 }, startVelocity: 48, scalar: 0.9
+          }));
+          confetti(Object.assign({}, base, {
+            particleCount: 55, angle: 112, spread: 70,
+            origin: { x: 1, y: 0.92 }, startVelocity: 48, scalar: 0.9
+          }));
+        }, 980);
+
+        // Мягкий «дождь» конфетти
+        const rainEnd = Date.now() + 2900;
+        const rain = window.setInterval(() => {
+          if (Date.now() > rainEnd) {
+            window.clearInterval(rain);
+            return;
+          }
+          confetti(Object.assign({}, base, {
+            particleCount: 10,
+            spread: 100,
+            startVelocity: 16 + Math.random() * 10,
+            origin: { x: 0.1 + Math.random() * 0.8, y: -0.06 },
+            gravity: 0.82,
+            scalar: 0.72 + Math.random() * 0.26,
+            ticks: 190
+          }));
+        }, 170);
+        confettiTimers.push(rain);
+
+        // Финальный акцент
+        scheduleConfetti(() => {
+          confetti(Object.assign({}, base, {
+            particleCount: 65, spread: 96, startVelocity: 38,
+            origin: { x: 0.5, y: 0.55 }, scalar: 0.9, ticks: 170
+          }));
+        }, 1550);
+      }
+
+      /* ============ НОВОГОДНИЙ КВЕСТ ============ */
+      const QUEST_INTRO_DEFAULT = 'Четыре весёлых испытания, чтобы как следует разогреть праздничное настроение. Пройди их все — и кнопка запуска оживёт!';
+      const QUEST_INTRO_DONE = 'Все четыре испытания пройдены! Ты — главный волшебник 2027 года. Пульт заряжен: осталось нажать «Запустить» 🚀';
+      const QUEST_ACTIVE_LABELS = {
+        1: 'Убегающая кнопка',
+        2: 'Охота началась',
+        3: 'Загадай желание',
+        4: 'Блиц: 4 вопроса'
+      };
+
+      function scrollToElement(el, block) {
+        if (!el || typeof el.scrollIntoView !== 'function') return;
+        el.scrollIntoView({
+          behavior: reduceMotion.matches ? 'auto' : 'smooth',
+          block: block || 'start'
+        });
+      }
+
+      function fireQuestConfetti(anchor) {
+        const confetti = getConfetti();
+        if (!confetti || !anchor) return;
+
+        const rect = anchor.getBoundingClientRect();
+        const origin = {
+          x: Math.min(0.9, Math.max(0.1, (rect.left + rect.width / 2) / window.innerWidth)),
+          y: Math.min(0.86, Math.max(0.18, (rect.top + Math.min(rect.height * 0.4, 110)) / window.innerHeight))
+        };
+
+        confetti({
+          particleCount: 38,
+          spread: 74,
+          startVelocity: 28,
+          origin: origin,
+          scalar: 0.8,
+          ticks: 140,
+          gravity: 1,
+          zIndex: 300,
+          disableForReducedMotion: true,
+          colors: ['#ffd36e', '#2de2c4', '#7bf5d8', '#ff9bb9', '#ffffff'],
+          shapes: ['square', 'circle', 'star']
+        });
+      }
+
+      function refreshQuestCards() {
+        const doneCount = questsDoneCount();
+        const allDone = doneCount >= QUEST_TOTAL;
+
+        [1, 2, 3, 4].forEach((id) => {
+          const info = questEls[id];
+          const done = Boolean(state.quests[id]);
+          const active = state.activeQuest === id;
+          const locked = !active && !done;
+
+          info.card.classList.toggle('is-done', done);
+          info.card.classList.toggle('is-active', active);
+          info.card.classList.toggle('is-locked', locked);
+          info.body.hidden = !active;
+          info.done.hidden = !(done && active);
+
+          if (done) info.state.textContent = 'Пройдено';
+          else if (active) info.state.textContent = QUEST_ACTIVE_LABELS[id];
+          else info.state.textContent = 'Ждёт своей очереди';
+        });
+
+        questSegs.forEach((seg) => {
+          const index = Number(seg.dataset.seg);
+          seg.classList.toggle('is-done', index <= doneCount);
+          seg.classList.toggle('is-current', index === state.activeQuest && !state.quests[state.activeQuest]);
+        });
+
+        questCount.textContent = String(doneCount);
+        if (questCounter) {
+          questCounter.setAttribute('aria-label', 'Пройдено испытаний: ' + doneCount + ' из ' + QUEST_TOTAL);
+        }
+        questPanel.classList.toggle('is-complete', allDone);
+        questIntro.textContent = allDone ? QUEST_INTRO_DONE : QUEST_INTRO_DEFAULT;
+        summaryQuest.textContent = allDone ? 'Пройден' : 'Не пройден';
+        chipQuest.classList.toggle('is-on', allDone);
+
+        updateReadiness();
+      }
+
+      function completeQuest(id) {
+        if (state.quests[id]) return;
+
+        state.quests[id] = true;
+        refreshQuestCards();
+
+        const info = questEls[id];
+        fireQuestConfetti(info.done);
+
+        window.setTimeout(() => {
+          if (state.activeQuest !== id || !state.quests[id]) return;
+          scrollToElement(info.done, 'nearest');
+          const nextBtn = info.done.querySelector('button');
+          if (nextBtn) nextBtn.focus({ preventScroll: true });
+        }, 160);
+      }
+
+      function activateQuest(id) {
+        if (id < 1 || id > QUEST_TOTAL) return;
+        if (id > 1 && !state.quests[id - 1]) return;
+
+        state.activeQuest = id;
+        refreshQuestCards();
+
+        const info = questEls[id];
+        window.setTimeout(() => {
+          scrollToElement(info.card, 'start');
+          info.name.focus({ preventScroll: true });
+        }, 80);
+      }
+
+      /* --- Испытание 1: убегающая кнопка --- */
+      const CHASE_DODGES_NEEDED = 5;
+      const CHASE_LINES = [
+        'Ой! Удача увернулась. Попробуй ещё раз!',
+        'Почти! Но она быстрее. Ещё попытка!',
+        'Удача хихикнула и отскочила в сторону 😄',
+        'Ещё чуть-чуть! Не сдавайся!',
+        'Удача запыхалась… Кажется, она устала! Поймай её!'
+      ];
+      let chaseDodges = 0;
+      let chaseFinished = false;
+      let chaseRatio = { x: 0.5, y: 0.5 };
+      let lastChaseDodgeAt = 0;
+
+      function setChasePosition(rx, ry) {
+        const arenaW = chaseArena.clientWidth;
+        const arenaH = chaseArena.clientHeight;
+        if (!arenaW || !arenaH) return;
+
+        chaseRatio = { x: rx, y: ry };
+        const btnW = chaseBtn.offsetWidth;
+        const btnH = chaseBtn.offsetHeight;
+        const maxX = Math.max(6, arenaW - btnW - 12);
+        const maxY = Math.max(6, arenaH - btnH - 16);
+        const x = 6 + rx * maxX;
+        const y = 6 + ry * maxY;
+        chaseBtn.style.left = x.toFixed(1) + 'px';
+        chaseBtn.style.top = y.toFixed(1) + 'px';
+      }
+
+      function resetChase() {
+        chaseDodges = 0;
+        chaseFinished = false;
+        lastChaseDodgeAt = 0;
+        chaseRatio = { x: 0.5, y: 0.5 };
+        chaseBtn.disabled = false;
+        chaseBtn.classList.remove('is-tired', 'is-caught');
+        chaseArena.classList.remove('is-caught');
+        chaseEmoji.textContent = '🍀';
+        chaseBtnLabel.textContent = 'Поймать удачу';
+        chaseStatus.textContent = 'Попробуй поймать её — посмотрим, кто быстрее!';
+        setChasePosition(0.5, 0.5);
+      }
+
+      function moveChaseButton() {
+        const spots = [
+          { x: 0.03, y: 0.04 }, { x: 0.5, y: 0.04 }, { x: 0.97, y: 0.04 },
+          { x: 0.03, y: 0.5 }, { x: 0.97, y: 0.5 },
+          { x: 0.03, y: 0.96 }, { x: 0.5, y: 0.96 }, { x: 0.97, y: 0.96 }
+        ];
+        const options = spots.filter((spot) => Math.abs(spot.x - chaseRatio.x) + Math.abs(spot.y - chaseRatio.y) > 0.55);
+        const pool = options.length ? options : spots;
+        const next = pool[Math.floor(Math.random() * pool.length)];
+        setChasePosition(next.x, next.y);
+      }
+
+      function dodgeChase() {
+        if (chaseFinished || state.quests[1] || state.activeQuest !== 1) return;
+        if (chaseDodges >= CHASE_DODGES_NEEDED) return;
+
+        lastChaseDodgeAt = performance.now();
+        chaseDodges += 1;
+
+        if (chaseDodges >= CHASE_DODGES_NEEDED) {
+          chaseBtn.classList.add('is-tired');
+          chaseEmoji.textContent = '😮‍💨';
+          chaseBtnLabel.textContent = 'Устала… поймай!';
+          chaseStatus.textContent = CHASE_LINES[CHASE_LINES.length - 1];
+        } else {
+          chaseStatus.textContent = CHASE_LINES[chaseDodges - 1];
+        }
+
+        // Позиционируем уже с новым текстом, чтобы кнопка любой ширины осталась внутри арены.
+        moveChaseButton();
+      }
+
+      function catchChase() {
+        if (chaseFinished) return;
+
+        chaseFinished = true;
+        chaseBtn.classList.remove('is-tired');
+        chaseBtn.classList.add('is-caught');
+        chaseBtn.disabled = true;
+        chaseArena.classList.add('is-caught');
+        chaseEmoji.textContent = '🍀';
+        chaseBtnLabel.textContent = 'Удача поймана!';
+        chaseStatus.textContent = 'Есть! Удача поймана и теперь точно от тебя не убежит 🍀';
+        setChasePosition(0.5, 0.5);
+        completeQuest(1);
+      }
+
+      chaseBtn.addEventListener('click', () => {
+        if (chaseFinished || state.quests[1] || state.activeQuest !== 1) return;
+        if (performance.now() - lastChaseDodgeAt < 320) return;
+
+        haptic();
+        if (chaseDodges < CHASE_DODGES_NEEDED) dodgeChase();
+        else catchChase();
+      });
+
+      chaseBtn.addEventListener('pointerenter', (event) => {
+        if (event.pointerType !== 'mouse') return;
+        if (chaseFinished || state.quests[1] || state.activeQuest !== 1) return;
+        if (performance.now() - lastChaseDodgeAt < 120) return;
+        dodgeChase();
+      });
+
+      window.addEventListener('resize', () => {
+        if (!chaseFinished && chaseArena.clientWidth > 0) setChasePosition(chaseRatio.x, chaseRatio.y);
+      });
+
+      /* --- Испытание 2: мандариновая охота --- */
+      const MANDARIN_TOTAL = 7;
+      const MANDARIN_DECOS = ['🎈', '🎁', '🔔', '⭐', '🧸', '🎄', '❄️', '🍬', '🎉'];
+      const MANDARIN_FIND_LINES = [
+        'Мандарин! Отличный улов 🍊',
+        'Есть ещё один! Витамин C прибывает 🍊',
+        'Ещё мандарин! Дело идёт отлично.',
+        'Мандарин найден! Он так и просился в руки.',
+        'Отлично! Ещё один мандарин в корзинке.',
+        'Почти всё! Остался последний рывок.',
+        'Все мандарины найдены! Ура! 🍊🎉'
+      ];
+      const MANDARIN_MISS_LINES = [
+        'Ой, это не мандарин…',
+        'Почти! Но это не он 🙂',
+        'Здесь спрятался другой праздничный житель.',
+        'Не мандарин, но тоже мило! Попробуй ещё.'
+      ];
+      let mandarinsFound = 0;
+
+      function shuffleInPlace(list) {
+        for (let i = list.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = list[i];
+          list[i] = list[j];
+          list[j] = tmp;
+        }
+        return list;
+      }
+
+      function handleMandarinClick(tile) {
+        if (tile.disabled || state.quests[2] || state.activeQuest !== 2) return;
+
+        haptic();
+        const glyph = tile.querySelector('.tile-emoji');
+        const kind = tile.dataset.kind;
+        tile.disabled = true;
+
+        if (kind === 'mandarin') {
+          tile.classList.add('is-found');
+          if (glyph) glyph.textContent = '🍊';
+          tile.setAttribute('aria-label', 'Мандарин найден!');
+          mandarinsFound += 1;
+          mandarinCount.textContent = 'Найдено: ' + mandarinsFound + ' из ' + MANDARIN_TOTAL;
+          mandarinStatus.textContent = MANDARIN_FIND_LINES[Math.min(mandarinsFound - 1, MANDARIN_FIND_LINES.length - 1)];
+
+          if (mandarinsFound >= MANDARIN_TOTAL) completeQuest(2);
+        } else {
+          tile.classList.add('is-miss');
+          if (glyph) glyph.textContent = tile.dataset.emoji;
+          tile.setAttribute('aria-label', 'Здесь спрятался другой праздничный предмет');
+          mandarinStatus.textContent = MANDARIN_MISS_LINES[Math.floor(Math.random() * MANDARIN_MISS_LINES.length)];
+        }
+      }
+
+      function buildMandarinGrid() {
+        mandarinsFound = 0;
+        mandarinGrid.innerHTML = '';
+
+        const pool = [];
+        for (let i = 0; i < MANDARIN_TOTAL; i += 1) pool.push({ type: 'mandarin', emoji: '🍊' });
+        MANDARIN_DECOS.forEach((emoji) => pool.push({ type: 'deco', emoji: emoji }));
+        shuffleInPlace(pool);
+
+        pool.forEach((item, index) => {
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'mandarin-tile';
+          tile.dataset.kind = item.type;
+          tile.dataset.emoji = item.emoji;
+          tile.setAttribute('aria-label', 'Закрытая ячейка ' + (index + 1));
+
+          const glyph = document.createElement('span');
+          glyph.className = 'tile-emoji';
+          glyph.setAttribute('aria-hidden', 'true');
+          glyph.textContent = '✦';
+          tile.appendChild(glyph);
+
+          tile.addEventListener('click', () => handleMandarinClick(tile));
+          mandarinGrid.appendChild(tile);
+        });
+
+        mandarinCount.textContent = 'Найдено: 0 из ' + MANDARIN_TOTAL;
+        mandarinStatus.textContent = 'Нажми на любую ячейку — что там спряталось?';
+      }
+
+      /* --- Испытание 3: три шара с предсказаниями --- */
+      const WISH_PREDICTIONS = [
+        'В 2027 году тебя ждёт год, полный тёплых встреч, вкусных чаепитий и поводов для гордости. И да — всё задуманное обязательно сбудется!',
+        'Звёзды говорят: впереди много смеха, лёгких дорог и приятных сюрпризов. Ты будешь сиять ярче новогодней ёлки — и это минимум!',
+        'Вселенная уже подписала указ: здоровье крепкое, нервы железные, близкие рядом, а хорошее настроение — круглый год. Ура!'
+      ];
+      const wishOpened = new Set();
+
+      function resetWish() {
+        wishOpened.clear();
+        wishBalls.querySelectorAll('.wish-ball').forEach((ball, index) => {
+          ball.disabled = false;
+          ball.classList.remove('is-open');
+          ball.setAttribute('aria-label', 'Открыть шар с предсказанием №' + (index + 1));
+          const glyph = ball.querySelector('.ball-glyph');
+          if (glyph) glyph.textContent = String(index + 1);
+        });
+        wishText.textContent = 'Нажми на любой шар — он уже знает что-то интересное ✨';
+        wishReveal.classList.remove('is-fresh');
+        wishProgress.textContent = 'Открыто шаров: 0 из ' + WISH_PREDICTIONS.length;
+      }
+
+      wishBalls.querySelectorAll('.wish-ball').forEach((ball) => {
+        ball.addEventListener('click', () => {
+          if (state.quests[3] || state.activeQuest !== 3) return;
+          if (ball.disabled || ball.classList.contains('is-open')) return;
+
+          haptic();
+          const index = Number(ball.dataset.wish);
+          const prediction = WISH_PREDICTIONS[index] || WISH_PREDICTIONS[0];
+
+          wishOpened.add(index);
+          ball.classList.add('is-open');
+          ball.disabled = true;
+          ball.setAttribute('aria-label', 'Шар №' + (index + 1) + ' открыт');
+          const glyph = ball.querySelector('.ball-glyph');
+          if (glyph) glyph.textContent = '✦';
+
+          wishText.textContent = prediction;
+          replayClass(wishReveal, 'is-fresh', 450);
+          wishProgress.textContent = 'Открыто шаров: ' + wishOpened.size + ' из ' + WISH_PREDICTIONS.length;
+
+          if (wishOpened.size >= WISH_PREDICTIONS.length) {
+            wishProgress.textContent = 'Все шары открыты ✨';
+            completeQuest(3);
+          }
+        });
+      });
+
+      /* --- Испытание 4: новогодний блиц --- */
+      const QUIZ = [
+        {
+          q: 'С чего начинается идеальное 1 января?',
+          options: ['С любимых людей рядом', 'С вкусного завтрака', 'С полного права ничего не делать'],
+          reaction: 'Идеально! Именно так и должно начинаться 1 января ❤️'
+        },
+        {
+          q: 'Главный секрет отличного года — это…',
+          options: ['Много поводов для улыбки', 'Железные нервы', 'Вкусные планы'],
+          reaction: 'Принято! Пусть поводов для улыбки будет больше, чем дней в году ✨'
+        },
+        {
+          q: 'Что обязательно нужно взять в 2027 год?',
+          options: ['Удачу за хвост', 'Мешок мандаринов', 'Спокойствие и хорошее настроение'],
+          reaction: 'Верно! Берём всё сразу — и побольше 🍊'
+        },
+        {
+          q: 'А кто в этом году — самый главный волшебник?',
+          options: ['Конечно, ты, мамочка!', 'Ты!', 'Даже не сомневайся — ты!'],
+          reaction: 'Абсолютно верно! Ты — главный волшебник 2027 года 🏆'
+        }
+      ];
+      let quizIndex = 0;
+      let quizAnswered = false;
+
+      function renderQuizQuestion() {
+        const item = QUIZ[quizIndex];
+        quizAnswered = false;
+
+        quizCounter.textContent = 'Вопрос ' + (quizIndex + 1) + ' из ' + QUIZ.length;
+        quizQuestion.textContent = item.q;
+
+        quizDots.innerHTML = '';
+        QUIZ.forEach((_, index) => {
+          const dot = document.createElement('span');
+          dot.className = 'quiz-dot';
+          if (index < quizIndex) dot.classList.add('is-done');
+          else if (index === quizIndex) dot.classList.add('is-current');
+          quizDots.appendChild(dot);
+        });
+
+        quizOptions.innerHTML = '';
+        quizOptions.classList.remove('is-answered');
+        item.options.forEach((optionText) => {
+          const option = document.createElement('button');
+          option.type = 'button';
+          option.className = 'quiz-option';
+          option.textContent = optionText;
+          option.addEventListener('click', () => chooseQuizOption(option));
+          quizOptions.appendChild(option);
+        });
+
+        quizReaction.hidden = true;
+        quizReaction.textContent = '';
+        quizNextBtn.disabled = false;
+        quizNextBtn.hidden = true;
+        quizNextBtn.innerHTML = quizIndex === QUIZ.length - 1
+          ? 'Завершить блиц <span aria-hidden="true">✨</span>'
+          : 'Следующий вопрос <span aria-hidden="true">→</span>';
+      }
+
+      function chooseQuizOption(option) {
+        if (quizAnswered || state.quests[4] || state.activeQuest !== 4) return;
+
+        haptic();
+        quizAnswered = true;
+        quizOptions.classList.add('is-answered');
+        option.classList.add('is-chosen');
+        quizOptions.querySelectorAll('.quiz-option').forEach((btn) => {
+          btn.disabled = true;
+        });
+
+        const currentDot = quizDots.children[quizIndex];
+        if (currentDot) {
+          currentDot.classList.remove('is-current');
+          currentDot.classList.add('is-done');
+        }
+
+        quizReaction.textContent = QUIZ[quizIndex].reaction;
+        quizReaction.hidden = false;
+        quizNextBtn.hidden = false;
+      }
+
+      quizNextBtn.addEventListener('click', () => {
+        if (!quizAnswered || state.quests[4] || state.activeQuest !== 4) return;
+
+        haptic();
+        if (quizIndex < QUIZ.length - 1) {
+          quizIndex += 1;
+          renderQuizQuestion();
+          quizQuestion.focus({ preventScroll: true });
+          return;
+        }
+
+        quizNextBtn.hidden = true;
+        quizNextBtn.disabled = true;
+        quizCounter.textContent = 'Блиц пройден!';
+        completeQuest(4);
+      });
+
+      function resetQuiz() {
+        quizIndex = 0;
+        quizAnswered = false;
+        renderQuizQuestion();
+      }
+
+      /* --- Шуточная убегающая кнопка «Пропустить квест» --- */
+      const SKIP_DODGES = 3;
+      const SKIP_LABELS = [
+        'Не-а, не сегодня 😜',
+        'Квест-то обязательный! 😄',
+        'Почти уговорила... но нет 🙃'
+      ];
+      let skipDodges = 0;
+      let skipTired = false;
+      let skipDone = false;
+
+      function resetSkipButton() {
+        skipDodges = 0;
+        skipTired = false;
+        skipDone = false;
+        questSkipBtn.disabled = false;
+        questSkipBtn.classList.remove('is-dodging', 'is-tired');
+        questSkipBtn.style.transform = '';
+        questSkipBtn.textContent = 'Пропустить квест →';
+        questSkipStatus.textContent = '';
+      }
+
+      function handleSkipClick() {
+        if (skipDone) return;
+
+        haptic();
+
+        if (skipTired) {
+          skipDone = true;
+          questSkipBtn.disabled = true;
+          questSkipBtn.classList.remove('is-dodging');
+          questSkipBtn.classList.add('is-tired');
+          questSkipBtn.style.transform = '';
+          questSkipBtn.textContent = 'Всё, играем! 😉';
+          questSkipStatus.textContent = 'Квест обязательный — начинаем испытания!';
+          showToast('Не получится пропустить: квест обязательный 😉');
+          scrollToElement(questEls[state.activeQuest].card, 'start');
+          const activeName = questEls[state.activeQuest].name;
+          window.setTimeout(() => activeName.focus({ preventScroll: true }), reduceMotion.matches ? 0 : 380);
+          return;
+        }
+
+        skipDodges += 1;
+
+        if (skipDodges >= SKIP_DODGES) {
+          skipTired = true;
+          questSkipBtn.classList.add('is-tired');
+          questSkipBtn.textContent = SKIP_LABELS[SKIP_LABELS.length - 1];
+          questSkipBtn.style.transform = 'translate(calc(-50% - 12px), -50%) rotate(-2deg)';
+          questSkipStatus.textContent = 'Кнопка устала убегать. Нажми ещё раз, если очень хочешь.';
+          return;
+        }
+
+        const dir = skipDodges === 2 ? 1 : -1;
+        questSkipBtn.textContent = SKIP_LABELS[skipDodges - 1];
+
+        const zone = questSkipBtn.parentElement;
+        const zoneW = zone ? zone.clientWidth : 0;
+        const btnW = questSkipBtn.offsetWidth;
+        const free = Math.max(0, (zoneW - btnW) / 2 - 2);
+        const shift = dir * free * 0.96;
+
+        questSkipBtn.classList.add('is-dodging');
+        questSkipBtn.style.transform = 'translate(calc(-50% + ' + shift.toFixed(1) + 'px), -50%) rotate(' + (dir * 3) + 'deg)';
+        questSkipStatus.textContent = 'Кнопка «Пропустить квест» убежала. Квест обязательный!';
+      }
+
+      questSkipBtn.addEventListener('click', handleSkipClick);
+
+      Array.from(document.querySelectorAll('[data-quest-next]')).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          haptic();
+          const target = btn.dataset.questNext;
+
+          if (target === 'launch') {
+            scrollToElement(launchWrap, 'center');
+            window.setTimeout(() => launchBtn.focus({ preventScroll: true }), reduceMotion.matches ? 0 : 420);
+            return;
+          }
+
+          const id = Number(target);
+          if (Number.isInteger(id)) activateQuest(id);
+        });
+      });
+
+      function resetQuests() {
+        state.quests = { 1: false, 2: false, 3: false, 4: false };
+        state.activeQuest = 1;
+
+        // Сначала показываем первую карточку, чтобы у неё были реальные размеры для позиционирования.
+        refreshQuestCards();
+        resetChase();
+        buildMandarinGrid();
+        resetWish();
+        resetQuiz();
+        resetSkipButton();
+        updateReadiness();
+      }
+
+      /* ============ ИТОГОВАЯ КОНФИГУРАЦИЯ ============ */
+      function updateSummary() {
+        const allQuests = questsDoneCount() >= QUEST_TOTAL;
+
+        summaryHappiness.textContent = state.happiness + '%';
+        summaryNerves.textContent = state.nerves ? 'Железные' : 'Обычные';
+        summaryCleaning.textContent = state.cleaning ? 'Отдых одобрен' : 'Без изменений';
+        summarySugar.textContent = state.sugarAllowed ? 'Разрешён' : 'Под запретом';
+        summaryQuest.textContent = allQuests ? 'Пройден' : 'Не пройден';
+
+        chipNerves.classList.toggle('is-on', state.nerves);
+        chipCleaning.classList.toggle('is-on', state.cleaning);
+        chipSugar.classList.toggle('is-on', state.sugarAllowed);
+        chipQuest.classList.toggle('is-on', allQuests);
+      }
+
+      /* ============ ЗАПУСК 2027 ГОДА ============ */
+      function launchYear() {
+        if (state.launching) return;
+        haptic();
+
+        const settingsDone = countTouched() >= REQUIRED;
+        const questsAll = questsDoneCount() >= QUEST_TOTAL;
+
+        if (!settingsDone) {
+          showToast('Сначала настрой параметры года выше!');
+          replayClass(launchWrap, 'is-nudging', 460);
+          return;
+        }
+
+        if (!questsAll) {
+          showToast('Сначала пройди новогодний квест! Он выше ↑');
+          replayClass(launchWrap, 'is-nudging', 460);
+          scrollToElement(questPanel, 'start');
+          const activeName = questEls[state.activeQuest].name;
+          window.setTimeout(() => activeName.focus({ preventScroll: true }), reduceMotion.matches ? 0 : 420);
+          return;
+        }
+
+        state.launching = true;
+        window.clearTimeout(toastTimer);
+        toast.classList.remove('is-visible');
+
+        launchBtn.disabled = true;
+        updateSummary();
+
+        finalScreen.scrollTop = 0;
+        document.body.classList.add('is-launching');
+        app.setAttribute('inert', '');
+
+        fireGrandConfetti();
+
+        window.clearTimeout(launchTimer);
+        launchTimer = window.setTimeout(() => {
+          finalScreen.classList.add('is-active');
+          finalScreen.removeAttribute('aria-hidden');
+          state.finalOpen = true;
+
+          window.setTimeout(() => {
+            if (state.finalOpen) finalTitle.focus({ preventScroll: true });
+          }, 650);
+        }, 500);
+      }
+      launchBtn.addEventListener('click', launchYear);
+
+      /* ============ НАСТРОИТЬ ЗАНОВО ============ */
+      function resetControls() {
+        state.happiness = DEFAULT_HAPPINESS;
+        state.nerves = false;
+        state.cleaning = false;
+        state.sugarAllowed = false;
+        state.sugarBreaking = false;
+        state.dietAttempts = 0;
+        state.touched = { happiness: false, nerves: false, cleaning: false, sugar: false };
+        state.launching = false;
+        state.finalOpen = false;
+        wasReady = false;
+
+        // Ползунок
+        happiness.value = String(DEFAULT_HAPPINESS);
+        happinessCard.classList.remove('max-pop');
+        happinessCard.dataset.level = 'great';
+        renderHappiness(false);
+
+        // Нервы
+        nervesToggle.setAttribute('aria-checked', 'false');
+        nervesCard.classList.remove('is-active', 'pop');
+        nervesStatus.textContent = 'Обычные';
+
+        // Уборка и готовка
+        cleaningToggle.setAttribute('aria-checked', 'false');
+        cleaningCard.classList.remove('is-active', 'pop');
+        cleaningStatus.textContent = 'Ещё в списке дел';
+
+        // Сахар: сброс сломанной кнопки
+        window.clearTimeout(resistTimer);
+        window.clearTimeout(breakTimer);
+        breakTimer = null;
+        dietCard.classList.remove('is-broken', 'is-breaking', 'is-resisting', 'resist-one', 'resist-two', 'is-celebrating');
+        dietCard.dataset.attempt = '0';
+        dietBtn.setAttribute('aria-checked', 'false');
+        dietStatus.textContent = 'Пока выключен';
+        dietBanner.hidden = true;
+
+        launchBtn.disabled = false;
+        launchWrap.classList.remove('is-nudging');
+        updateReadiness();
+      }
+
+      function restart() {
+        haptic();
+
+        state.finalOpen = false;
+        window.clearTimeout(launchTimer);
+        stopConfetti();
+
+        finalScreen.classList.remove('is-active');
+        finalScreen.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('is-launching');
+        app.removeAttribute('inert');
+
+        resetControls();
+        resetQuests();
+
+        window.clearTimeout(toastTimer);
+        toast.classList.remove('is-visible');
+
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+
+        window.setTimeout(() => {
+          if (!state.finalOpen) heroTitle.focus({ preventScroll: true });
+        }, 80);
+      }
+      restartBtn.addEventListener('click', restart);
+
+      /* ============ ЛЁГКИЙ ПАДАЮЩИЙ СНЕГ (CANVAS) ============ */
+      (function initSnow() {
+        const canvas = $('snow');
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let flakes = [];
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let rafId = null;
+        let lastTime = 0;
+        let elapsed = 0;
+        let resizeTimer = null;
+
+        function makeFlakes() {
+          const count = Math.round(Math.min(64, Math.max(26, (width * height) / 15000)));
+          flakes = [];
+          for (let i = 0; i < count; i += 1) {
+            flakes.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              r: 0.8 + Math.random() * 2.2,
+              speed: 15 + Math.random() * 34,
+              drift: 7 + Math.random() * 15,
+              phase: Math.random() * Math.PI * 2,
+              alpha: 0.24 + Math.random() * 0.56,
+              halo: Math.random() > 0.72
+            });
+          }
+        }
+
+        function draw(dt, time) {
+          ctx.clearRect(0, 0, width, height);
+          const moving = dt > 0 && !reduceMotion.matches;
+
+          for (let i = 0; i < flakes.length; i += 1) {
+            const f = flakes[i];
+
+            if (moving) {
+              f.y += f.speed * dt;
+              f.x += (Math.sin(f.phase + time * 0.75) * f.drift + 4) * dt;
+
+              if (f.y > height + 8) {
+                f.y = -8;
+                f.x = Math.random() * width;
+              }
+              if (f.x > width + 8) f.x = -8;
+              else if (f.x < -8) f.x = width + 8;
+            }
+
+            if (f.halo) {
+              ctx.beginPath();
+              ctx.fillStyle = 'rgba(160, 242, 232, ' + (f.alpha * 0.18).toFixed(3) + ')';
+              ctx.arc(f.x, f.y, f.r * 2.3, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            ctx.beginPath();
+            ctx.fillStyle = 'rgba(226, 249, 255, ' + f.alpha.toFixed(3) + ')';
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        function tick(now) {
+          const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0;
+          lastTime = now;
+          elapsed += dt;
+          draw(dt, elapsed);
+          rafId = window.requestAnimationFrame(tick);
+        }
+
+        function start() {
+          if (reduceMotion.matches) {
+            stop();
+            draw(0, 0);
+            return;
+          }
+          if (rafId === null) {
+            lastTime = 0;
+            rafId = window.requestAnimationFrame(tick);
+          }
+        }
+
+        function stop() {
+          if (rafId !== null) {
+            window.cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        }
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = window.innerWidth;
+          height = window.innerHeight;
+
+          canvas.width = Math.max(1, Math.floor(width * dpr));
+          canvas.height = Math.max(1, Math.floor(height * dpr));
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          makeFlakes();
+          if (reduceMotion.matches) draw(0, 0);
+        }
+
+        resize();
+        start();
+
+        window.addEventListener('resize', () => {
+          window.clearTimeout(resizeTimer);
+          resizeTimer = window.setTimeout(() => {
+            resize();
+            if (reduceMotion.matches) draw(0, 0);
+          }, 170);
+        });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stop();
+          else start();
+        });
+
+        function onReduceChange() {
+          if (reduceMotion.matches) {
+            stop();
+            draw(0, 0);
+          } else {
+            start();
+          }
+        }
+
+        if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onReduceChange);
+        else if (reduceMotion.addListener) reduceMotion.addListener(onReduceChange);
+      })();
+
+      /* ============ СТАРТ ============ */
+      finalTitle.setAttribute('tabindex', '-1');
+      renderHappiness(false);
+      resetQuests();
+    })();
+  </script>
+</body>
+</html>
